@@ -82,3 +82,105 @@ a {
   margin: 0 0 var(--space-lg);
   font-size: var(--font-size-title);
 }
+
+/* ---------- Card ---------- */
+
+.card {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.card-title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-base);
+}
+
+/* ---------- Button ---------- */
+
+.button {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.button--secondary {
+  background: var(--color-secondary);
+  color: var(--color-secondary-text);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Forms ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-label {
+  font-weight: var(--font-weight-bold);
+}
+
+.field-input {
+  min-height: var(--tap-target);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+}
+
+.field-hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  font-weight: var(--font-weight-bold);
+}
+
+.message--error {
+  background: var(--color-error-bg);
+  color: var(--color-error-text);
+}
+
+.message--success {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.page-footer {
+  margin-top: var(--space-lg);
+  text-align: center;
+}
