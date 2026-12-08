@@ -7,7 +7,7 @@ const SALT_ROUNDS = 10; // how slow bcrypt is; 10 is the common safe default
 const TOKEN_LIFETIME = '7d'; // caller stays logged in for a week
 
 // Only these fields ever leave the server (never password_hash).
-function toPublicUser(row) {
+export function toPublicUser(row) {
   return { id: row.id, fullName: row.full_name, phone: row.phone, role: row.role };
 }
 
