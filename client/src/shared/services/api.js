@@ -70,6 +70,13 @@ export async function login({ phone, password }) {
   return session;
 }
 
+// Separate door for admins (the public login refuses admin accounts).
+export async function adminLogin({ phone, password }) {
+  const session = await request('/auth/admin/login', { method: 'POST', body: { phone, password } });
+  saveSession(session);
+  return session;
+}
+
 export function logout() {
   clearSession();
 }

@@ -26,7 +26,8 @@ client/
 ├── src/
 │   ├── shared/                      used by more than one role
 │   │   ├── auth/
-│   │   │   ├── LoginPage.jsx        one login for all roles, redirects by role
+│   │   │   ├── LoginPage.jsx        public login for callers + drivers, redirects by role
+│   │   │   ├── LoginForm.jsx        phone + password form used by both login pages
 │   │   │   ├── RequireRole.jsx      blocks pages a role may not open
 │   │   │   └── UnauthorizedPage.jsx
 │   │   ├── styles/
@@ -48,6 +49,7 @@ client/
 │   │   ├── dashboard/               availability toggle, alert pop-up, chime, 20 s timer
 │   │   └── trip/                    incident details, navigation, status buttons
 │   ├── admin/
+│   │   ├── login/                   separate admin login (/admin/login), admins only
 │   │   ├── drivers/                 approve / deactivate
 │   │   ├── hospitals/               hospital directory + units
 │   │   ├── fleet-map/               live drivers map
