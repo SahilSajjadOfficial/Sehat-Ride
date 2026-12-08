@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '../components/Button.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 // The phone + password form used by both login pages (public and admin).
 // loginFn: which server call to make (login or adminLogin).
@@ -42,9 +43,7 @@ export default function LoginForm({ loginFn, onSuccess }) {
 
       <label className="field">
         <span className="field-label">Password</span>
-        <input
-          className="field-input"
-          type="password"
+        <PasswordInput
           autoComplete="current-password"
           required
           value={password}

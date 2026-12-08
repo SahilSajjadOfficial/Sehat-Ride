@@ -156,6 +156,30 @@ a {
   font-size: var(--font-size-base);
 }
 
+.password-input {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.password-input-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.password-input-toggle {
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
 .field-hint {
   color: var(--color-text-muted);
   font-size: var(--font-size-small);

@@ -32,7 +32,7 @@ client/
 │   │   │   └── UnauthorizedPage.jsx
 │   │   ├── styles/
 │   │   │   └── theme.css            ALL colours, fonts, sizes, spacing (one place to restyle)
-│   │   ├── components/              Button, Card, MapView, SeverityBadge
+│   │   ├── components/              Button, Card, PasswordInput, MapView, SeverityBadge
 │   │   └── services/
 │   │       ├── api.js               all REST calls to server
 │   │       ├── socket.js            one Socket.IO connection + auto-reconnect (NFR-5)
