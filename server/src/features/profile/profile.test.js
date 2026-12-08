@@ -108,11 +108,11 @@ describe('PUT /api/profile/password', () => {
     const res = await request(app)
       .put('/api/profile/password')
       .set('Authorization', tokenFor('caller'))
-      .send({ currentPassword: 'secret123', newPassword: 'newsecret456' });
+      .send({ currentPassword: 'secret123', newPassword: 'NewSecret@456' });
 
     expect(res.status).toBe(200);
     const savedHash = query.mock.calls[1][1][0];
-    expect(await bcrypt.compare('newsecret456', savedHash)).toBe(true);
+    expect(await bcrypt.compare('NewSecret@456', savedHash)).toBe(true);
   });
 
   it('returns 400 when the current password is wrong', async () => {
@@ -122,10 +122,23 @@ describe('PUT /api/profile/password', () => {
     const res = await request(app)
       .put('/api/profile/password')
       .set('Authorization', tokenFor('caller'))
-      .send({ currentPassword: 'wrongpass', newPassword: 'newsecret456' });
+      .send({ currentPassword: 'wrongpass', newPassword: 'NewSecret@456' });
 
     expect(res.status).toBe(400);
     expect(res.body.error).toBe('Current password is wrong');
+  });
+
+  it('rejects a new password that is the same as the current one with 400', async () => {
+    const query = vi.spyOn(pool, 'query');
+
+    const res = await request(app)
+      .put('/api/profile/password')
+      .set('Authorization', tokenFor('caller'))
+      .send({ currentPassword: 'Secret@123', newPassword: 'Secret@123' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('New password must be different from the current password');
+    expect(query).not.toHaveBeenCalled(); // nothing was changed in the database
   });
 
   it('rejects a short new password with 400', async () => {

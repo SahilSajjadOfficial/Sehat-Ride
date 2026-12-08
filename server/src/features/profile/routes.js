@@ -10,12 +10,17 @@ const updateSchema = z.object({
   phone: phoneSchema,
 });
 
-const passwordChangeSchema = z.object({
-  currentPassword: z
-    .string({ error: 'Current password is required' })
-    .min(1, 'Current password is required'),
-  newPassword: passwordSchema,
-});
+const passwordChangeSchema = z
+  .object({
+    currentPassword: z
+      .string({ error: 'Current password is required' })
+      .min(1, 'Current password is required'),
+    newPassword: passwordSchema,
+  })
+  // Re-using the old password is not a real change.
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    message: 'New password must be different from the current password',
+  });
 
 export const profileRoutes = Router();
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import Button from '../../shared/components/Button.jsx';
 import Card from '../../shared/components/Card.jsx';
+import PasswordInput from '../../shared/components/PasswordInput.jsx';
 import { register } from '../../shared/services/api.js';
 
 // Caller signup. The server always creates a 'caller' account and logs them in.
@@ -73,24 +74,22 @@ export default function SignupPage() {
 
           <label className="field">
             <span className="field-label">Password</span>
-            <input
-              className="field-input"
+            <PasswordInput
               name="password"
-              type="password"
               autoComplete="new-password"
               required
               value={form.password}
               onChange={handleChange}
             />
-            <span className="field-hint">At least 8 characters</span>
+            <span className="field-hint">
+              At least 8 characters, with a capital letter, a small letter, a number and a symbol
+            </span>
           </label>
 
           <label className="field">
             <span className="field-label">Confirm password</span>
-            <input
-              className="field-input"
+            <PasswordInput
               name="confirmPassword"
-              type="password"
               autoComplete="new-password"
               required
               value={form.confirmPassword}

@@ -14,7 +14,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const newCaller = { fullName: 'Ali Khan', phone: '03001234567', password: 'secret123' };
+const newCaller = { fullName: 'Ali Khan', phone: '03001234567', password: 'Secret@123' };
 const savedRow = { id: 1, full_name: 'Ali Khan', phone: '03001234567', role: 'caller' };
 
 describe('POST /api/auth/register', () => {
@@ -28,8 +28,8 @@ describe('POST /api/auth/register', () => {
     expect(jwt.verify(res.body.token, 'test-secret')).toMatchObject({ id: 1, role: 'caller' });
 
     const [, values] = query.mock.calls[0];
-    expect(values[2]).not.toBe('secret123');
-    expect(await bcrypt.compare('secret123', values[2])).toBe(true);
+    expect(values[2]).not.toBe('Secret@123');
+    expect(await bcrypt.compare('Secret@123', values[2])).toBe(true);
     expect(values[3]).toBe('caller');
   });
 
@@ -53,6 +53,18 @@ describe('POST /api/auth/register', () => {
 
     expect(res.status).toBe(400);
     expect(res.body.error).toBe('Password must be at least 8 characters');
+  });
+
+  it.each([
+    ['secret@123', 'Password must contain a capital letter (A-Z)'],
+    ['SECRET@123', 'Password must contain a small letter (a-z)'],
+    ['Secret@abc', 'Password must contain a number (0-9)'],
+    ['Secret1234', 'Password must contain a symbol, like ! @ # $'],
+  ])('rejects the weak password %s with 400', async (password, message) => {
+    const res = await request(app).post('/api/auth/register').send({ ...newCaller, password });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe(message);
   });
 
   it('rejects an already registered phone with 409', async () => {
