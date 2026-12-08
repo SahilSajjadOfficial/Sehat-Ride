@@ -1,0 +1,48 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { registerCaller, login } from './service.js';
+
+// Shared rules, also used by the profile feature.
+export const fullNameSchema = z
+  .string({ error: 'Full name is required' })
+  .trim()
+  .min(2, 'Full name must be at least 2 characters')
+  .max(100, 'Full name must be at most 100 characters');
+
+export const phoneSchema = z
+  .string({ error: 'Phone number is required' })
+  .trim()
+  .regex(/^03\d{9}$/, 'Phone must be 11 digits, like 03001234567');
+
+// bcrypt only uses the first 72 bytes of a password, so we cap it there.
+export const passwordSchema = z
+  .string({ error: 'Password is required' })
+  .min(8, 'Password must be at least 8 characters')
+  .max(72, 'Password must be at most 72 characters');
+
+const registerSchema = z.object({
+  fullName: fullNameSchema,
+  phone: phoneSchema,
+  password: passwordSchema,
+});
+
+const loginSchema = z.object({
+  phone: phoneSchema,
+  password: z.string({ error: 'Password is required' }).min(1, 'Password is required'),
+});
+
+export const authRoutes = Router();
+
+// Anyone may sign up; the account is always a caller.
+authRoutes.post('/register', async (req, res) => {
+  const data = registerSchema.parse(req.body ?? {});
+  const result = await registerCaller(data);
+  res.status(201).json(result);
+});
+
+// Anyone may log in; the token carries their role.
+authRoutes.post('/login', async (req, res) => {
+  const data = loginSchema.parse(req.body ?? {});
+  const result = await login(data);
+  res.json(result);
+});

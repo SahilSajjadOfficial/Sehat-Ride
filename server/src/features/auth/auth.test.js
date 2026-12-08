@@ -1,0 +1,109 @@
+import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
+import request from 'supertest';
+import bcrypt from 'bcrypt';
+import jwt from 'jsonwebtoken';
+import { app } from '../../app.js';
+import { pool } from '../../db.js';
+
+// We fake pool.query so tests run without a real database.
+beforeAll(() => {
+  process.env.JWT_SECRET = 'test-secret';
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+const newCaller = { fullName: 'Ali Khan', phone: '03001234567', password: 'secret123' };
+const savedRow = { id: 1, full_name: 'Ali Khan', phone: '03001234567', role: 'caller' };
+
+describe('POST /api/auth/register', () => {
+  it('creates a caller, stores a hash (not the password) and returns a token', async () => {
+    const query = vi.spyOn(pool, 'query').mockResolvedValue({ rows: [savedRow] });
+
+    const res = await request(app).post('/api/auth/register').send(newCaller);
+
+    expect(res.status).toBe(201);
+    expect(res.body.user).toEqual({ id: 1, fullName: 'Ali Khan', phone: '03001234567', role: 'caller' });
+    expect(jwt.verify(res.body.token, 'test-secret')).toMatchObject({ id: 1, role: 'caller' });
+
+    const [, values] = query.mock.calls[0];
+    expect(values[2]).not.toBe('secret123');
+    expect(await bcrypt.compare('secret123', values[2])).toBe(true);
+    expect(values[3]).toBe('caller');
+  });
+
+  it('ignores a role sent by the user and still creates a caller', async () => {
+    const query = vi.spyOn(pool, 'query').mockResolvedValue({ rows: [savedRow] });
+
+    await request(app).post('/api/auth/register').send({ ...newCaller, role: 'admin' });
+
+    expect(query.mock.calls[0][1][3]).toBe('caller');
+  });
+
+  it('rejects a bad phone number with 400', async () => {
+    const res = await request(app).post('/api/auth/register').send({ ...newCaller, phone: '12345' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('Phone must be 11 digits, like 03001234567');
+  });
+
+  it('rejects a short password with 400', async () => {
+    const res = await request(app).post('/api/auth/register').send({ ...newCaller, password: 'short' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('Password must be at least 8 characters');
+  });
+
+  it('rejects an already registered phone with 409', async () => {
+    const duplicate = Object.assign(new Error('duplicate key'), { code: '23505' });
+    vi.spyOn(pool, 'query').mockRejectedValue(duplicate);
+
+    const res = await request(app).post('/api/auth/register').send(newCaller);
+
+    expect(res.status).toBe(409);
+    expect(res.body.error).toBe('This phone number is already registered');
+  });
+});
+
+describe('POST /api/auth/login', () => {
+  async function mockUserInDatabase() {
+    const passwordHash = await bcrypt.hash('secret123', 10);
+    vi.spyOn(pool, 'query').mockResolvedValue({ rows: [{ ...savedRow, password_hash: passwordHash }] });
+  }
+
+  it('returns a token and the user for the right password', async () => {
+    await mockUserInDatabase();
+
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ phone: '03001234567', password: 'secret123' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.role).toBe('caller');
+    expect(res.body.user.password_hash).toBeUndefined();
+    expect(jwt.verify(res.body.token, 'test-secret')).toMatchObject({ id: 1, role: 'caller' });
+  });
+
+  it('returns 401 for a wrong password', async () => {
+    await mockUserInDatabase();
+
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ phone: '03001234567', password: 'wrongpass' });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('Wrong phone number or password');
+  });
+
+  it('returns the same 401 for a phone that is not registered', async () => {
+    vi.spyOn(pool, 'query').mockResolvedValue({ rows: [] });
+
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ phone: '03009999999', password: 'secret123' });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('Wrong phone number or password');
+  });
+});
