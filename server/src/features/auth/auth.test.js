@@ -66,11 +66,14 @@ describe('POST /api/auth/register', () => {
   });
 });
 
+async function mockUserInDatabase(role = 'caller') {
+  const passwordHash = await bcrypt.hash('secret123', 10);
+  vi.spyOn(pool, 'query').mockResolvedValue({
+    rows: [{ ...savedRow, role, password_hash: passwordHash }],
+  });
+}
+
 describe('POST /api/auth/login', () => {
-  async function mockUserInDatabase() {
-    const passwordHash = await bcrypt.hash('secret123', 10);
-    vi.spyOn(pool, 'query').mockResolvedValue({ rows: [{ ...savedRow, password_hash: passwordHash }] });
-  }
 
   it('returns a token and the user for the right password', async () => {
     await mockUserInDatabase();
@@ -105,5 +108,61 @@ describe('POST /api/auth/login', () => {
 
     expect(res.status).toBe(401);
     expect(res.body.error).toBe('Wrong phone number or password');
+  });
+
+  it('lets a driver log in', async () => {
+    await mockUserInDatabase('driver');
+
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ phone: '03001234567', password: 'secret123' });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user.role).toBe('driver');
+  });
+
+  it('refuses an admin with the same 401 (admins use /admin/login)', async () => {
+    await mockUserInDatabase('admin');
+
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ phone: '03001234567', password: 'secret123' });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('Wrong phone number or password');
+  });
+});
+
+describe('POST /api/auth/admin/login', () => {
+  it('lets an admin log in', async () => {
+    await mockUserInDatabase('admin');
+
+    const res = await request(app)
+      .post('/api/auth/admin/login')
+      .send({ phone: '03001234567', password: 'secret123' });
+
+    expect(res.status).toBe(200);
+    expect(jwt.verify(res.body.token, 'test-secret')).toMatchObject({ role: 'admin' });
+  });
+
+  it('refuses a caller with the same 401', async () => {
+    await mockUserInDatabase('caller');
+
+    const res = await request(app)
+      .post('/api/auth/admin/login')
+      .send({ phone: '03001234567', password: 'secret123' });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('Wrong phone number or password');
+  });
+
+  it('refuses a driver with the same 401', async () => {
+    await mockUserInDatabase('driver');
+
+    const res = await request(app)
+      .post('/api/auth/admin/login')
+      .send({ phone: '03001234567', password: 'secret123' });
+
+    expect(res.status).toBe(401);
   });
 });

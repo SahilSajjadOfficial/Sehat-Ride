@@ -46,7 +46,9 @@ export async function registerCaller({ fullName, phone, password }) {
   return { token: createToken(user), user };
 }
 
-export async function login({ phone, password }) {
+// allowedRoles = which roles may log in through this door
+// (public login: caller + driver; admin login: admin only).
+export async function login({ phone, password }, allowedRoles) {
   const { rows } = await pool.query(
     'SELECT id, full_name, phone, role, password_hash FROM users WHERE phone = $1',
     [phone],
@@ -54,8 +56,11 @@ export async function login({ phone, password }) {
   const row = rows[0];
   const passwordMatches = row && (await bcrypt.compare(password, row.password_hash));
 
-  // Same message for "no such phone" and "wrong password", so nobody can test which phones exist.
-  if (!passwordMatches) throw httpError(401, 'Wrong phone number or password');
+  // Same message for "no such phone", "wrong password" and "wrong login page",
+  // so nobody can test which phones exist or which accounts are admins.
+  if (!passwordMatches || !allowedRoles.includes(row.role)) {
+    throw httpError(401, 'Wrong phone number or password');
+  }
 
   const user = toPublicUser(row);
   return { token: createToken(user), user };

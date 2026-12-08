@@ -40,9 +40,16 @@ authRoutes.post('/register', async (req, res) => {
   res.status(201).json(result);
 });
 
-// Anyone may log in; the token carries their role.
+// Public login page: callers and drivers only.
 authRoutes.post('/login', async (req, res) => {
   const data = loginSchema.parse(req.body ?? {});
-  const result = await login(data);
+  const result = await login(data, ['caller', 'driver']);
+  res.json(result);
+});
+
+// Separate admin login page: admins only.
+authRoutes.post('/admin/login', async (req, res) => {
+  const data = loginSchema.parse(req.body ?? {});
+  const result = await login(data, ['admin']);
   res.json(result);
 });
