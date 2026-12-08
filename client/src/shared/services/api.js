@@ -80,3 +80,22 @@ export async function adminLogin({ phone, password }) {
 export function logout() {
   clearSession();
 }
+
+// ---------- Caller profile ----------
+
+export function getProfile() {
+  return request('/profile');
+}
+
+export async function updateProfile({ fullName, phone }) {
+  const user = await request('/profile', { method: 'PUT', body: { fullName, phone } });
+  saveSession({ ...getSession(), user }); // keep the saved name/phone up to date
+  return user;
+}
+
+export function changePassword({ currentPassword, newPassword }) {
+  return request('/profile/password', {
+    method: 'PUT',
+    body: { currentPassword, newPassword },
+  });
+}
