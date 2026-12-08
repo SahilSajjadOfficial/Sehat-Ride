@@ -4,8 +4,8 @@ Only the feature marked CURRENT may be worked on.
 
 | # | Feature | Requirements | Status |
 |---|---|---|---|
-| 1 | Server running + database connection | — | CURRENT |
-| 2 | Login / signup / roles | FR-1.1, NFR-7 | todo |
+| 1 | Server running + database connection | — | done |
+| 2 | Login / signup / roles | FR-1.1, NFR-7 | CURRENT |
 | 3 | Driver signup + admin approval | FR-5.1 | todo |
 | 4 | Hospitals + specialist units (+ seed data) | FR-5.3 | todo |
 | 5 | Text emergency request + location | FR-1.3, FR-1.5 | todo |
