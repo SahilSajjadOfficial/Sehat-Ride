@@ -13,7 +13,7 @@ export default function ProfilePage() {
 
   // If the server says our session is no longer valid, go back to login.
   function handleError(err, setError) {
-    if (err.status === 401) navigate('/login', { replace: true });
+    if (err.status === 401) navigate('/caller/login', { replace: true });
     else setError(err.message);
   }
 
@@ -30,7 +30,7 @@ export default function ProfilePage() {
 
   function handleLogout() {
     logout();
-    navigate('/login', { replace: true });
+    navigate('/', { replace: true });
   }
 
   return (

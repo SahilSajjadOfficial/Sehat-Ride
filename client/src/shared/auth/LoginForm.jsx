@@ -2,8 +2,8 @@ import { useState } from 'react';
 import Button from '../components/Button.jsx';
 import PasswordInput from '../components/PasswordInput.jsx';
 
-// The phone + password form used by both login pages (public and admin).
-// loginFn: which server call to make (login or adminLogin).
+// The phone + password form used by every login page (caller, driver, admin).
+// loginFn: which server call to make, e.g. (data) => login('caller', data).
 // onSuccess: what the page does with the new session.
 export default function LoginForm({ loginFn, onSuccess }) {
   const [phone, setPhone] = useState('');

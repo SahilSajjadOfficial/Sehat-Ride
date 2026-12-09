@@ -3,7 +3,7 @@ import { Navigate } from 'react-router';
 import Button from '../../shared/components/Button.jsx';
 import Card from '../../shared/components/Card.jsx';
 import LoginForm from '../../shared/auth/LoginForm.jsx';
-import { adminLogin, getSession, logout } from '../../shared/services/api.js';
+import { getSession, homePathFor, login, logout } from '../../shared/services/api.js';
 
 // Separate login page for admins only. Not linked from the public pages.
 export default function AdminLoginPage() {
@@ -14,8 +14,10 @@ export default function AdminLoginPage() {
     setSession(null);
   }
 
-  // A caller or driver who is logged in belongs on the public pages.
-  if (session && session.user.role !== 'admin') return <Navigate to="/login" replace />;
+  // Someone logged in with another role belongs on their own page.
+  if (session && session.user.role !== 'admin') {
+    return <Navigate to={homePathFor(session.user.role)} replace />;
+  }
 
   // Admin: the admin panel is built in later features.
   if (session) {
@@ -37,7 +39,7 @@ export default function AdminLoginPage() {
     <main className="page">
       <h1 className="page-title">SehatRide Admin — Log in</h1>
       <Card>
-        <LoginForm loginFn={adminLogin} onSuccess={setSession} />
+        <LoginForm loginFn={(data) => login('admin', data)} onSuccess={setSession} />
       </Card>
     </main>
   );

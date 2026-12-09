@@ -7,11 +7,8 @@ import { getSession } from '../services/api.js';
 export default function RequireRole({ allowedRoles, children }) {
   const session = getSession();
 
-  // Not logged in → the login page for this kind of user.
-  if (!session) {
-    const loginPath = allowedRoles.includes('admin') ? '/admin/login' : '/login';
-    return <Navigate to={loginPath} replace />;
-  }
+  // Not logged in → the login page for this kind of user, e.g. /caller/login.
+  if (!session) return <Navigate to={`/${allowedRoles[0]}/login`} replace />;
 
   // Logged in, but the wrong role.
   if (!allowedRoles.includes(session.user.role)) {
