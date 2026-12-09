@@ -26,25 +26,28 @@ client/
 ├── src/
 │   ├── shared/                      used by more than one role
 │   │   ├── auth/
-│   │   │   ├── LoginPage.jsx        public login for callers + drivers, redirects by role
-│   │   │   ├── LoginForm.jsx        phone + password form used by both login pages
+│   │   │   ├── StartPage.jsx        "/" — choose caller or ambulance driver
+│   │   │   ├── LoginForm.jsx        phone + password form used by every login page
 │   │   │   ├── RequireRole.jsx      blocks pages a role may not open
 │   │   │   └── UnauthorizedPage.jsx
 │   │   ├── styles/
 │   │   │   └── theme.css            ALL colours, fonts, sizes, spacing (one place to restyle)
-│   │   ├── components/              Button, Card, PasswordInput, MapView, SeverityBadge
+│   │   ├── components/              Button, Card, PasswordInput, Logo, MapView, SeverityBadge
 │   │   └── services/
 │   │       ├── api.js               all REST calls to server
 │   │       ├── socket.js            one Socket.IO connection + auto-reconnect (NFR-5)
 │   │       ├── maps.js              address search + routes (OpenStreetMap)
 │   │       └── speech.js            speech-to-text + text-to-speech (browser)
 │   ├── caller/
+│   │   ├── login/                   caller login (/caller/login), callers only
 │   │   ├── signup/
+│   │   ├── dashboard/               caller home after signup/login (/caller/dashboard)
 │   │   ├── profile/
 │   │   ├── emergency/               voice/text intake, GPS, manual address fallback
 │   │   ├── tracking/                live ambulance map + ETA
 │   │   └── booking/                 scheduled transport
 │   ├── driver/
+│   │   ├── login/                   driver login (/driver/login), drivers only
 │   │   ├── signup/                  licence, vehicle no., BLS/ALS level
 │   │   ├── dashboard/               availability toggle, alert pop-up, chime, 20 s timer
 │   │   └── trip/                    incident details, navigation, status buttons

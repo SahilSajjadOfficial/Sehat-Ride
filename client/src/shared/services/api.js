@@ -55,8 +55,9 @@ async function request(path, { method = 'GET', body } = {}) {
 
 // ---------- Auth ----------
 
+// Caller signup (driver signup is a separate feature).
 export async function register({ fullName, phone, password }) {
-  const session = await request('/auth/register', {
+  const session = await request('/auth/caller/register', {
     method: 'POST',
     body: { fullName, phone, password },
   });
@@ -64,21 +65,25 @@ export async function register({ fullName, phone, password }) {
   return session;
 }
 
-export async function login({ phone, password }) {
-  const session = await request('/auth/login', { method: 'POST', body: { phone, password } });
-  saveSession(session);
-  return session;
-}
-
-// Separate door for admins (the public login refuses admin accounts).
-export async function adminLogin({ phone, password }) {
-  const session = await request('/auth/admin/login', { method: 'POST', body: { phone, password } });
+// role = which login door: 'caller', 'driver' or 'admin'. Each door only accepts its own role.
+export async function login(role, { phone, password }) {
+  const session = await request(`/auth/${role}/login`, {
+    method: 'POST',
+    body: { phone, password },
+  });
   saveSession(session);
   return session;
 }
 
 export function logout() {
   clearSession();
+}
+
+// The page a logged-in user belongs on. Driver and admin pages come in later features,
+// so for now they stay on their login page, which shows "you are logged in".
+export function homePathFor(role) {
+  if (role === 'caller') return '/caller/dashboard';
+  return `/${role}/login`;
 }
 
 // ---------- Caller profile ----------

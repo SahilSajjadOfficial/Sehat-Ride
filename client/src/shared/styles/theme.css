@@ -11,7 +11,7 @@
   --color-text: #111111;
   --color-text-muted: #444444;
   --color-border: #222222;
-  --color-primary: #b00020;        /* emergency red */
+  --color-primary: #e01e2b;        /* SehatRide red (from the design) */
   --color-primary-text: #ffffff;
   --color-secondary: #111111;
   --color-secondary-text: #ffffff;
@@ -21,8 +21,23 @@
   --color-success-text: #0b5a24;
   --color-focus: #1a56db;
 
+  /* Brand colours (docs/ui/screens/signup.png) */
+  --color-brand: #e01e2b;          /* red background */
+  --color-brand-dark: #c4141f;     /* pills and chips on the red */
+  --color-brand-tint: #fff4f5;     /* driver card background */
+  --color-brand-tint-strong: #fde3e6; /* driver icon tile */
+  --color-brand-border: #f5c8cd;   /* driver card border */
+  --color-on-brand: #ffffff;       /* text and logo on the red */
+  --color-route-line: rgba(255, 255, 255, 0.28);
+  --color-heading: #141414;
+  --color-text-soft: #5c5c5c;
+  --color-divider: #e6e6e6;
+  --color-handle: #dcdcdc;
+
   /* Fonts */
-  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-weight-semibold: 600;
+  --font-weight-extrabold: 800;
   --font-size-base: 18px;
   --font-size-small: 16px;
   --font-size-title: 28px;
@@ -41,6 +56,108 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 40px;
+
+  /* Start page (docs/ui/screens/signup.png, a phone screen 390px wide) */
+  --start-hero-padding-top: 52px;
+  --start-hero-padding-bottom: 56px;
+  --start-side-padding: 24px;
+  --start-logo-width: 205px;
+  --start-wordmark-size: 40px;
+  --start-tagline-size: 14px;
+  --start-tagline-spacing: 0.28em;
+  --start-chip-size: 12px;
+  --start-chip-height: 30px;
+  --start-chip-padding: 12px;
+  --start-login-size: 15px;
+  --start-slogan-size: 14px;
+  --start-slogan-height: 36px;
+  --start-icon-sm: 14px;
+  --start-icon-md: 20px;
+  --start-icon-lg: 26px;
+  --start-sheet-radius: 28px;
+  --start-handle-width: 40px;
+  --start-handle-height: 4px;
+  --start-title-size: 26px;
+  --start-subtitle-size: 15px;
+  --start-button-height: 56px;
+  --start-button-size: 17px;
+  --start-button-radius: 16px;
+  --start-button-shadow: 0 10px 24px rgba(224, 30, 43, 0.28);
+  --start-card-radius: 18px;
+  --start-tile-size: 48px;
+  --start-tile-radius: 12px;
+  --start-label-size: 12.5px;
+  --start-card-title-size: 16px;
+  --start-small-size: 13px;
+  --radius-pill: 999px;
+
+  /* Start page on wide screens (desktop split layout) */
+  --start-content-max-width: 440px;
+  --start-logo-width-desktop: 280px;
+  --start-wordmark-size-desktop: 52px;
+  --start-title-size-desktop: 32px;
+
+  /* Signup + success screens (docs/ui/screens/Create account*.png, Success.png) */
+  --color-brand-hover: #b3121e;          /* button hover / pressed */
+  --color-brand-ring: rgba(224, 30, 43, 0.14); /* soft ring around a focused input */
+  --signup-error: #d0172a;               /* error text, border and icon */
+  --signup-error-bg: #fdeef0;            /* error summary + network box */
+  --signup-error-border: #f7c6cc;
+  --signup-green: #1e8a3e;               /* valid border, tick and text */
+  --signup-green-soft: #d9efdf;          /* success circle (middle ring) */
+  --signup-green-faint: #eef7f0;         /* success circle (outer ring) */
+  --signup-amber: #b4561b;               /* "Fair" strength */
+  --signup-field-border: #d9d9db;
+  --signup-placeholder: #8a8a8f;
+  --signup-bar-empty: #e4e4e7;
+  --signup-unmet: #6b6b6b;               /* checklist rule not met yet */
+  --signup-card-bg: #fafafa;             /* "Logging in next time" card */
+  --signup-card-border: #ececec;
+
+  --signup-brand-padding: 56px;
+  --signup-strip-padding: 14px 20px;     /* phone header strip */
+  --signup-logo-width: 108px;
+  --signup-logo-width-mobile: 76px;
+  --signup-wordmark-size: 28px;
+  --signup-wordmark-size-mobile: 21px;
+  --signup-tagline-size: 13px;
+  --signup-headline-size: 44px;
+  --signup-feature-size: 17px;
+  --signup-feature-tile: 40px;
+  --signup-feature-radius: 10px;
+  --signup-slogan-height: 44px;
+  --signup-slogan-size: 16px;
+
+  --signup-main-padding-desktop: 48px 64px;
+  --signup-main-padding-mobile: 16px 24px 40px;
+  --signup-content-width: 460px;
+  --signup-topbar-size: 16px;
+  --signup-title-size: 38px;
+  --signup-title-size-mobile: 28px;
+  --signup-subtitle-size: 16px;
+  --signup-label-size: 15px;
+  --signup-input-height: 54px;
+  --signup-input-radius: 12px;
+  --signup-input-size: 17px;
+  --signup-prefix-size: 13px;
+  --signup-message-size: 14px;
+  --signup-icon-size: 20px;
+  --signup-check-size: 16px;
+  --signup-bar-height: 4px;
+  --signup-button-height: 56px;
+  --signup-button-radius: 16px;
+  --signup-button-size: 18px;
+  --signup-success-circle: 120px;
+  --signup-success-dot: 52px;
+  --signup-success-title-size: 40px;
+  --signup-success-title-size-mobile: 30px;
+  --signup-card-tile: 44px;
+  --signup-success-ring: 12px;           /* faint outer ring around the green circle */
+
+  /* Caller login (docs/ui/screens/Login.png) */
+  --login-logo-width: 120px;
+  --login-title-size: 28px;
+  --login-title-size-desktop: 34px;
 }
 
 /* ---------- Base ---------- */
@@ -120,6 +237,20 @@ a {
 .button--secondary {
   background: var(--color-secondary);
   color: var(--color-secondary-text);
+}
+
+/* A link that looks like a button (e.g. on the start page). */
+a.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
 }
 
 .button:disabled {
@@ -207,4 +338,1087 @@ a {
 .page-footer {
   margin-top: var(--space-lg);
   text-align: center;
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  display: block;
+  width: var(--start-logo-width);
+  height: auto;
+  margin: 0 auto;
+}
+
+.logo-fg {
+  fill: var(--color-on-brand);
+}
+
+.logo-bg {
+  fill: var(--color-brand);
+}
+
+.logo-line {
+  fill: none;
+  stroke: var(--color-on-brand);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Start page (docs/ui/screens/signup.png) ---------- */
+
+.start-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* Red top part */
+.start-hero {
+  position: relative;
+  padding: var(--start-hero-padding-top) var(--start-side-padding) var(--start-hero-padding-bottom);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  text-align: center;
+}
+
+.start-hero > * {
+  position: relative; /* keeps content above the route lines */
+}
+
+.start-route-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.start-route-lines path {
+  fill: none;
+  stroke: var(--color-route-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 9;
+  vector-effect: non-scaling-stroke; /* dots stay the same size on big screens */
+}
+
+.start-route-lines circle {
+  fill: var(--color-route-line);
+}
+
+.start-slogan {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: fit-content;
+  height: var(--start-slogan-height);
+  margin: 0 0 var(--space-xl) auto;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-dark);
+  font-size: var(--start-slogan-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.start-slogan svg {
+  width: var(--start-icon-md);
+  height: var(--start-icon-md);
+}
+
+.start-wordmark {
+  margin: var(--space-md) 0 0;
+  font-size: var(--start-wordmark-size);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.start-wordmark-pill {
+  display: inline-block;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-brand);
+  color: var(--color-brand);
+}
+
+.start-tagline {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--start-tagline-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--start-tagline-spacing);
+  text-transform: uppercase;
+}
+
+.start-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: var(--start-chip-height);
+  padding: 0 var(--start-chip-padding);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-dark);
+  font-size: var(--start-chip-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+.start-chip svg {
+  width: var(--start-icon-sm);
+  height: var(--start-icon-sm);
+}
+
+/* White bottom sheet, overlapping the red */
+.start-sheet {
+  position: relative;
+  margin-top: calc(-1 * var(--start-sheet-radius));
+  padding: var(--space-md) var(--start-side-padding) var(--space-xl);
+  border-radius: var(--start-sheet-radius) var(--start-sheet-radius) 0 0;
+  background: var(--color-bg);
+}
+
+.start-sheet-handle {
+  width: var(--start-handle-width);
+  height: var(--start-handle-height);
+  margin: 0 auto var(--space-lg);
+  border-radius: var(--radius-pill);
+  background: var(--color-handle);
+}
+
+.start-title {
+  margin: 0;
+  line-height: 1.2;
+  color: var(--color-heading);
+  font-size: var(--start-title-size);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+}
+
+.start-subtitle {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--start-subtitle-size);
+  line-height: 1.45;
+}
+
+.start-signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: var(--start-button-height);
+  margin-top: var(--space-lg);
+  border-radius: var(--start-button-radius);
+  background: var(--color-brand);
+  box-shadow: var(--start-button-shadow);
+  color: var(--color-on-brand);
+  font-size: var(--start-button-size);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.start-signup svg {
+  width: var(--start-icon-md);
+  height: var(--start-icon-md);
+}
+
+.start-login {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--start-login-size);
+  text-align: center;
+}
+
+.start-login a {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+.start-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+  color: var(--color-text-soft);
+  font-size: var(--start-small-size);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+}
+
+.start-divider::before,
+.start-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+
+.start-driver-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-brand-border);
+  border-radius: var(--start-card-radius);
+  background: var(--color-brand-tint);
+}
+
+.start-driver-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--start-tile-size);
+  height: var(--start-tile-size);
+  border-radius: var(--start-tile-radius);
+  background: var(--color-brand-tint-strong);
+  color: var(--color-brand);
+}
+
+.start-driver-icon svg {
+  width: var(--start-icon-lg);
+  height: var(--start-icon-lg);
+}
+
+.start-driver-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.start-driver-label {
+  color: var(--color-brand);
+  font-size: var(--start-label-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.start-driver-title {
+  color: var(--color-heading);
+  font-size: var(--start-card-title-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.start-driver-chevron {
+  flex-shrink: 0;
+  width: var(--start-icon-md);
+  height: var(--start-icon-md);
+  color: var(--color-heading);
+}
+
+.start-sheet-content {
+  max-width: var(--start-content-max-width);
+  margin: 0 auto;
+}
+
+/*
+  Wide screens (laptops, desktops): red brand panel on the left, white panel on the right.
+  900px is written here directly because CSS variables cannot be used inside @media.
+*/
+@media (min-width: 900px) {
+  .start-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .start-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+  }
+
+  .start-slogan {
+    position: absolute;
+    top: var(--space-xl);
+    right: var(--space-xl);
+    margin: 0;
+  }
+
+  .start-hero .logo {
+    width: var(--start-logo-width-desktop);
+  }
+
+  .start-wordmark {
+    font-size: var(--start-wordmark-size-desktop);
+  }
+
+  .start-sheet {
+    display: flex;
+    align-items: center;
+    margin-top: 0;
+    padding: var(--space-xl);
+    border-radius: 0;
+  }
+
+  .start-sheet-handle {
+    display: none; /* the drag handle only makes sense on phones */
+  }
+
+  .start-sheet-content {
+    width: 100%;
+  }
+
+  .start-title {
+    font-size: var(--start-title-size-desktop);
+  }
+}
+
+/* ---------- Signup + success (docs/ui/screens/Create account*.png, Success.png) ---------- */
+/* Phones first: red header strip on top, form below. Desktop split layout is at the end. */
+
+.signup-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* Red brand panel → on phones only the logo row shows, as a short strip */
+.signup-brand {
+  position: relative;
+  overflow: hidden;
+  padding: var(--signup-strip-padding);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.signup-brand > * {
+  position: relative; /* keeps content above the route lines */
+}
+
+.signup-brand-middle,
+.signup-brand-slogan,
+.signup-route-lines {
+  display: none; /* phones: hidden so the form is near the top */
+}
+
+.signup-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.signup-brand .logo {
+  width: var(--signup-logo-width-mobile);
+  margin: 0;
+}
+
+.signup-wordmark {
+  margin: 0;
+  font-size: var(--signup-wordmark-size-mobile);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.signup-wordmark-pill {
+  display: inline-block;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-brand);
+  color: var(--color-brand);
+}
+
+.signup-brand-tagline {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--signup-tagline-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--start-tagline-spacing);
+  text-transform: uppercase;
+}
+
+.signup-brand-headline {
+  margin: 0 0 var(--space-xl);
+  font-size: var(--signup-headline-size);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.signup-features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--signup-feature-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+.signup-features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.signup-feature-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--signup-feature-tile);
+  height: var(--signup-feature-tile);
+  border-radius: var(--signup-feature-radius);
+  background: var(--color-brand-dark);
+}
+
+.signup-feature-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.signup-brand-slogan {
+  align-items: center;
+  gap: var(--space-sm);
+  width: fit-content;
+  height: var(--signup-slogan-height);
+  margin: 0;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-dark);
+  font-size: var(--signup-slogan-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.signup-brand-slogan svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.signup-route-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.signup-route-lines path {
+  fill: none;
+  stroke: var(--color-route-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 9;
+  vector-effect: non-scaling-stroke;
+}
+
+.signup-route-lines circle {
+  fill: var(--color-route-line);
+}
+
+/* White side */
+.signup-main {
+  padding: var(--signup-main-padding-mobile);
+}
+
+.signup-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  color: var(--color-text-soft);
+  font-size: var(--signup-topbar-size);
+}
+
+.signup-topbar a {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+.signup-topbar .signup-back { /* more specific than ".signup-topbar a", so it stays dark */
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-target);
+  color: var(--color-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.signup-back svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.signup-content {
+  max-width: var(--signup-content-width);
+  margin: var(--space-lg) auto 0;
+}
+
+.signup-title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--signup-title-size-mobile);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.signup-subtitle {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--signup-subtitle-size);
+  line-height: 1.5;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+/* One field */
+.signup-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.signup-label {
+  color: var(--color-heading);
+  font-size: var(--signup-label-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.signup-input-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--signup-input-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--signup-input-radius);
+  background: var(--color-bg);
+}
+
+/* Focused: red border + soft red ring shows where you are typing */
+.signup-input-box:focus-within {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 var(--focus-ring) var(--color-brand-ring);
+}
+
+.signup-input-box--valid {
+  border-color: var(--signup-green);
+}
+
+.signup-input-box--error,
+.signup-input-box--error:focus-within {
+  border-color: var(--signup-error);
+}
+
+.signup-input {
+  flex: 1;
+  min-width: 0;
+  height: var(--signup-input-height);
+  padding: 0;
+  border: 0;
+  outline: none; /* the whole box shows focus instead (see :focus-within) */
+  background: transparent;
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--signup-input-size);
+}
+
+.signup-input::placeholder {
+  color: var(--signup-placeholder);
+}
+
+.signup-input-icon {
+  flex-shrink: 0;
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+  color: var(--signup-unmet);
+}
+
+.signup-input-prefix {
+  flex-shrink: 0;
+  padding-right: var(--space-md);
+  border-right: 1px solid var(--signup-field-border);
+  color: var(--color-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.signup-input-prefix small {
+  margin-right: var(--space-sm);
+  font-size: var(--signup-prefix-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Filled circle with a white tick / "!" inside */
+.signup-status-icon {
+  flex-shrink: 0;
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+  color: var(--color-on-brand);
+}
+
+.signup-status-icon--valid {
+  fill: var(--signup-green);
+}
+
+.signup-status-icon--error {
+  fill: var(--signup-error);
+}
+
+.signup-eye {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--signup-input-height);
+  margin-right: calc(-1 * var(--space-md));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-heading);
+  cursor: pointer;
+}
+
+.signup-eye svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.signup-message {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--signup-message-size);
+}
+
+.signup-message--valid {
+  color: var(--signup-green);
+}
+
+.signup-message--error {
+  color: var(--signup-error);
+}
+
+.signup-message a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Password strength meter + checklist */
+.signup-strength {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  --strength-color: var(--signup-error);
+}
+
+.signup-strength--fair { --strength-color: var(--signup-amber); }
+.signup-strength--good,
+.signup-strength--strong { --strength-color: var(--signup-green); }
+
+.signup-strength-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.signup-strength-bars {
+  display: flex;
+  flex: 1;
+  gap: var(--space-sm);
+}
+
+.signup-strength-bars span {
+  flex: 1;
+  height: var(--signup-bar-height);
+  border-radius: var(--radius-pill);
+  background: var(--signup-bar-empty);
+}
+
+.signup-strength-bars span.is-filled {
+  background: var(--strength-color);
+}
+
+.signup-strength-label {
+  color: var(--color-heading);
+  font-size: var(--signup-message-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.signup-strength--weak .signup-strength-label,
+.signup-strength--fair .signup-strength-label,
+.signup-strength--good .signup-strength-label,
+.signup-strength--strong .signup-strength-label {
+  color: var(--strength-color);
+}
+
+.signup-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--signup-unmet);
+  font-size: var(--signup-message-size);
+}
+
+.signup-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  line-height: 1.3;
+}
+
+.signup-checklist svg {
+  flex-shrink: 0;
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+.signup-checklist li.is-met {
+  color: var(--signup-green);
+}
+
+.signup-checklist li.is-met svg {
+  fill: var(--signup-green);
+  color: var(--color-on-brand);
+}
+
+/* Terms line */
+.signup-terms {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--signup-message-size);
+}
+
+.signup-terms span {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+
+/* Big red button (Create Account, Go to my dashboard) */
+.signup-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  height: var(--signup-button-height);
+  border: 0;
+  border-radius: var(--signup-button-radius);
+  background: var(--color-brand);
+  box-shadow: var(--start-button-shadow);
+  color: var(--color-on-brand);
+  font-family: inherit;
+  font-size: var(--signup-button-size);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.signup-button:hover,
+.signup-button:active {
+  background: var(--color-brand-hover);
+}
+
+/* Loading: lighter and locked so it cannot be sent twice */
+.signup-button[aria-busy='true'] {
+  opacity: 0.8;
+  cursor: wait;
+}
+
+.signup-button svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.signup-spinner {
+  animation: signup-spin 0.9s linear infinite;
+}
+
+@keyframes signup-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* "2 fields need your attention" + network error box */
+.signup-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-md);
+  border: 1px solid var(--signup-error-border);
+  border-radius: var(--signup-input-radius);
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+  font-size: var(--signup-message-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+.signup-alert svg {
+  flex-shrink: 0;
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.signup-alert--network {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.signup-alert p {
+  margin: 0;
+}
+
+.signup-retry {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--signup-error);
+  border-radius: var(--signup-input-radius);
+  background: var(--color-bg);
+  color: var(--signup-error);
+  font-family: inherit;
+  font-size: var(--signup-message-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+/* Success screen */
+.signup-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--signup-content-width);
+  margin: var(--space-xl) auto 0;
+  text-align: center;
+}
+
+.signup-success-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--signup-success-circle);
+  height: var(--signup-success-circle);
+  border-radius: 50%;
+  background: var(--signup-green-soft);
+  box-shadow: 0 0 0 var(--signup-success-ring) var(--signup-green-faint);
+}
+
+.signup-success-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--signup-success-dot);
+  height: var(--signup-success-dot);
+  border-radius: 50%;
+  background: var(--signup-green);
+  color: var(--color-on-brand);
+}
+
+.signup-success-dot svg {
+  width: 60%;
+  height: 60%;
+}
+
+.signup-success-title {
+  margin: var(--space-xl) 0 0;
+  color: var(--color-heading);
+  font-size: var(--signup-success-title-size-mobile);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.signup-success .signup-subtitle {
+  margin-bottom: var(--space-xl);
+}
+
+.signup-success-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  width: 100%;
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--signup-card-border);
+  border-radius: var(--start-card-radius);
+  background: var(--signup-card-bg);
+  text-align: left;
+}
+
+.signup-success-card-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--signup-card-tile);
+  height: var(--signup-card-tile);
+  border-radius: var(--start-tile-radius);
+  background: var(--color-brand-tint-strong);
+  color: var(--color-brand);
+}
+
+.signup-success-card-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.signup-success-card strong {
+  display: block;
+  color: var(--color-heading);
+  font-size: var(--signup-label-size);
+}
+
+.signup-success-card p {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--signup-message-size);
+}
+
+/* Wide screens: red panel on the left third (stays put), form on the right. */
+@media (min-width: 900px) {
+  .signup-page {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .signup-brand {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    padding: var(--signup-brand-padding);
+  }
+
+  .signup-brand-middle {
+    display: block;
+  }
+
+  .signup-brand-slogan {
+    display: flex;
+  }
+
+  .signup-route-lines {
+    display: block;
+  }
+
+  .signup-brand .logo {
+    width: var(--signup-logo-width);
+  }
+
+  .signup-wordmark {
+    font-size: var(--signup-wordmark-size);
+  }
+
+  .signup-main {
+    padding: var(--signup-main-padding-desktop);
+  }
+
+  .signup-content {
+    margin-top: var(--space-xl);
+  }
+
+  .signup-title {
+    font-size: var(--signup-title-size);
+  }
+
+  .signup-success {
+    min-height: 70vh;
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  .signup-success-title {
+    font-size: var(--signup-success-title-size);
+  }
+}
+
+/* ---------- Caller login (docs/ui/screens/Login.png) ---------- */
+/* Reuses the signup page, field, alert and button styles; only the differences are here. */
+
+/* Label on the left, an extra (e.g. "Forgot password?") on the right */
+.signup-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.login-forgot {
+  color: var(--color-brand);
+  font-size: var(--signup-message-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.login-header {
+  text-align: center;
+}
+
+/* Red logo on white: swaps the logo's two colours (Logo.jsx is unchanged) */
+.login-logo .logo {
+  width: var(--login-logo-width);
+  margin: 0 auto;
+}
+
+.login-logo .logo-fg {
+  fill: var(--color-brand);
+}
+
+.login-logo .logo-bg {
+  fill: var(--color-bg);
+}
+
+.login-logo .logo-line {
+  stroke: var(--color-brand);
+}
+
+.login-title {
+  margin: var(--space-md) 0 0;
+  color: var(--color-heading);
+  font-size: var(--login-title-size);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* Alerts sit inside the form, which already spaces its children */
+.login-form .signup-alert {
+  margin: 0;
+}
+
+.login-footer {
+  margin: var(--space-lg) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--signup-subtitle-size);
+  text-align: center;
+}
+
+.login-footer a {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+/* Wide screens: the login content sits in the middle of the white side */
+@media (min-width: 900px) {
+  .login-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 75vh;
+    margin-top: 0;
+  }
+
+  .login-title {
+    font-size: var(--login-title-size-desktop);
+  }
 }

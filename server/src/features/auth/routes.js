@@ -25,10 +25,39 @@ export const passwordSchema = z
   .regex(/[0-9]/, 'Password must contain a number (0-9)')
   .regex(/[^A-Za-z0-9]/, 'Password must contain a symbol, like ! @ # $');
 
+// ---------- Signup-only rules (docs/ui/screens/Create account — all states.png) ----------
+// The profile feature still uses the older rules above.
+
+// Letters and spaces only, at least 3 characters. Checks run in order; the first failure is shown.
+const signupFullNameSchema = z
+  .string({ error: 'Enter your full name' })
+  .trim()
+  .min(1, 'Enter your full name')
+  .regex(/^[A-Za-z ]+$/, 'Use letters and spaces only')
+  .min(3, 'Name is too short')
+  .max(100, 'Name is too long');
+
+// The 3 extra rules a password can meet (besides 8+ characters).
+const passwordExtraRules = [
+  (p) => /[A-Z]/.test(p) && /[a-z]/.test(p), // upper and lowercase letters
+  (p) => /[0-9]/.test(p),                     // a number
+  (p) => /[^A-Za-z0-9]/.test(p),              // a symbol
+];
+
+// "Good" or better: 8+ characters and at least 2 of the 3 extra rules.
+const signupPasswordSchema = z
+  .string({ error: 'Password is required' })
+  .min(8, 'Password must be at least 8 characters')
+  .max(72, 'Password must be at most 72 characters')
+  .refine(
+    (p) => passwordExtraRules.filter((rule) => rule(p)).length >= 2,
+    'Password is too weak. Meet at least 3 of the rules, including 8+ characters',
+  );
+
 const registerSchema = z.object({
-  fullName: fullNameSchema,
+  fullName: signupFullNameSchema,
   phone: phoneSchema,
-  password: passwordSchema,
+  password: signupPasswordSchema,
 });
 
 const loginSchema = z.object({
@@ -38,23 +67,19 @@ const loginSchema = z.object({
 
 export const authRoutes = Router();
 
-// Anyone may sign up; the account is always a caller.
-authRoutes.post('/register', async (req, res) => {
+// Anyone may sign up as a caller. (Driver signup is a separate feature.)
+authRoutes.post('/caller/register', async (req, res) => {
   const data = registerSchema.parse(req.body ?? {});
   const result = await registerCaller(data);
   res.status(201).json(result);
 });
 
-// Public login page: callers and drivers only.
-authRoutes.post('/login', async (req, res) => {
-  const data = loginSchema.parse(req.body ?? {});
-  const result = await login(data, ['caller', 'driver']);
-  res.json(result);
-});
-
-// Separate admin login page: admins only.
-authRoutes.post('/admin/login', async (req, res) => {
-  const data = loginSchema.parse(req.body ?? {});
-  const result = await login(data, ['admin']);
-  res.json(result);
-});
+// One login door per role: /caller/login, /driver/login, /admin/login.
+// Each door only lets its own role in, e.g. a caller cannot use the driver door.
+for (const role of ['caller', 'driver', 'admin']) {
+  authRoutes.post(`/${role}/login`, async (req, res) => {
+    const data = loginSchema.parse(req.body ?? {});
+    const result = await login(data, [role]);
+    res.json(result);
+  });
+}
