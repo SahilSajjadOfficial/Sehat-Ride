@@ -1,11 +1,15 @@
-import { MapPin, Phone, ShieldCheck, Zap } from 'lucide-react';
-import Logo from '../../shared/components/Logo.jsx';
+import { Phone } from 'lucide-react';
+import Logo from './Logo.jsx';
 
-// Red brand panel shown beside the signup form and the success screen.
+// Red brand panel shown beside the signup, login and result screens.
 // Design: docs/ui/screens/Create account.png (left side).
 // On phones (under 900px) theme.css hides everything except the logo row,
 // so it becomes a short red header strip and the form stays near the top.
-export default function BrandPanel() {
+//
+// tagline:  small capitals line, e.g. "Ambulance on demand"
+// headline: the big text
+// features: list of { icon, text } shown as rows with an icon tile
+export default function BrandPanel({ tagline, headline, features = [] }) {
   return (
     <aside className="signup-brand">
       <RouteLines />
@@ -18,13 +22,13 @@ export default function BrandPanel() {
       </div>
 
       <div className="signup-brand-middle">
-        <p className="signup-brand-tagline">Ambulance on demand</p>
-        <h2 className="signup-brand-headline">Help that comes to you, the moment you need it.</h2>
+        <p className="signup-brand-tagline">{tagline}</p>
+        <h2 className="signup-brand-headline">{headline}</h2>
 
         <ul className="signup-features">
-          <li><span className="signup-feature-icon"><MapPin aria-hidden="true" /></span>Track your ambulance live on the map</li>
-          <li><span className="signup-feature-icon"><ShieldCheck aria-hidden="true" /></span>Verified, trained ambulance drivers</li>
-          <li><span className="signup-feature-icon"><Zap aria-hidden="true" /></span>Fast pickup from wherever you are</li>
+          {features.map(({ icon: Icon, text }) => (
+            <li key={text}><span className="signup-feature-icon"><Icon aria-hidden="true" /></span>{text}</li>
+          ))}
         </ul>
       </div>
 

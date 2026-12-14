@@ -3,10 +3,10 @@ import { Link, Navigate, useNavigate } from 'react-router';
 import { ArrowLeft, CircleAlert, LoaderCircle, Lock } from 'lucide-react';
 import Logo from '../../shared/components/Logo.jsx';
 import { getSession, homePathFor, login } from '../../shared/services/api.js';
-import BrandPanel from '../signup/BrandPanel.jsx';
-import SignupField from '../signup/SignupField.jsx';
-import { cleanPhone, formatPhone, toServerPhone } from '../signup/signupRules.js';
-import { validateLoginPassword, validateLoginPhone } from './loginRules.js';
+import CallerBrandPanel from '../signup/CallerBrandPanel.jsx';
+import SignupField from '../../shared/components/SignupField.jsx';
+import { cleanPhone, formatPhone, toServerPhone } from '../../shared/auth/signupRules.js';
+import { validateLoginPassword, validateLoginPhone } from '../../shared/auth/loginRules.js';
 
 // Login page for callers only. Drivers and admins have their own login pages.
 // Design: docs/ui/screens/Login.png, placed beside the red brand panel like signup.
@@ -57,7 +57,7 @@ export default function CallerLoginPage() {
 
   return (
     <div className="signup-page">
-      <BrandPanel />
+      <CallerBrandPanel />
 
       <main className="signup-main">
         <nav className="signup-topbar">

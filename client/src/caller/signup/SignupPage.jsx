@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { ArrowLeft, CircleAlert, LoaderCircle, Lock, User } from 'lucide-react';
 import { getSession, homePathFor, register } from '../../shared/services/api.js';
-import BrandPanel from './BrandPanel.jsx';
-import SignupField from './SignupField.jsx';
-import PasswordStrength from './PasswordStrength.jsx';
+import CallerBrandPanel from './CallerBrandPanel.jsx';
+import SignupField from '../../shared/components/SignupField.jsx';
+import PasswordStrength from '../../shared/components/PasswordStrength.jsx';
 import SignupSuccess from './SignupSuccess.jsx';
 import {
   cleanPhone,
@@ -15,7 +15,7 @@ import {
   validateFullName,
   validatePassword,
   validatePhone,
-} from './signupRules.js';
+} from '../../shared/auth/signupRules.js';
 
 const EMPTY = { fullName: '', phone: '', password: '', confirmPassword: '' };
 
@@ -95,7 +95,7 @@ export default function SignupPage() {
 
   return (
     <div className="signup-page">
-      <BrandPanel />
+      <CallerBrandPanel />
 
       <main className="signup-main">
         {done ? (

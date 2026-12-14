@@ -1,5 +1,5 @@
 import { Circle, CircleCheck } from 'lucide-react';
-import { passwordChecks, passwordStrength } from './signupRules.js';
+import { passwordChecks, passwordStrength } from '../auth/signupRules.js';
 
 // How many of the 4 bars are coloured for each strength.
 const FILLED_BARS = { '': 0, Weak: 1, Fair: 2, Good: 3, Strong: 4 };
