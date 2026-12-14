@@ -5,14 +5,16 @@ import Logo from './Logo.jsx';
 // On phones (under 900px) theme.css hides everything except the logo row,
 // so it becomes a short red header strip and the form stays near the top.
 //
-// tagline:  small capitals line, e.g. "Ambulance on demand"
+// tagline:  optional small capitals line, e.g. "Ambulance on demand"
 // headline: the big text
 // text:     optional paragraph under the headline
 // features: optional list of { icon, text } shown as rows with an icon tile
+// children: optional extra content under the text (e.g. the driver's "Keep these ready" box)
 // footer:   optional content at the bottom of the panel
-export default function BrandPanel({ tagline, headline, text, features = [], footer }) {
+// top:      true puts the text right under the logo instead of in the middle
+export default function BrandPanel({ tagline, headline, text, features = [], children, footer, top = false }) {
   return (
-    <aside className="signup-brand">
+    <aside className={top ? 'signup-brand signup-brand--top' : 'signup-brand'}>
       <RouteLines />
 
       <div className="signup-brand-logo">
@@ -23,7 +25,7 @@ export default function BrandPanel({ tagline, headline, text, features = [], foo
       </div>
 
       <div className="signup-brand-middle">
-        <p className="signup-brand-tagline">{tagline}</p>
+        {tagline && <p className="signup-brand-tagline">{tagline}</p>}
         <h2 className="signup-brand-headline">{headline}</h2>
         {text && <p className="signup-brand-text">{text}</p>}
 
@@ -37,6 +39,8 @@ export default function BrandPanel({ tagline, headline, text, features = [], foo
             ))}
           </ul>
         )}
+
+        {children}
       </div>
 
       {/* Always present (even empty) so the middle part stays in the middle. */}
