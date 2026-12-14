@@ -23,3 +23,20 @@ Ambulance dispatch web app with AI triage and capability-aware hospital routing.
    ```
    npm test
    ```
+
+## Client (React + Vite)
+
+1. Install packages:
+   ```
+   cd client
+   npm install
+   ```
+2. Start the client (the server must also be running; `/api` calls are forwarded to it):
+   ```
+   npm run dev
+   ```
+   Open the address Vite prints, e.g. `http://localhost:5173`.
+3. Run the tests:
+   ```
+   npm test
+   ```

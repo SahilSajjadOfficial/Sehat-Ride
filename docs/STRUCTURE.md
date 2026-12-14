@@ -26,28 +26,33 @@ client/
 ├── src/
 │   ├── shared/                      used by more than one role
 │   │   ├── auth/
-│   │   │   ├── LoginPage.jsx        one login for all roles, redirects by role
+│   │   │   ├── StartPage.jsx        "/" — choose caller or ambulance driver
+│   │   │   ├── LoginForm.jsx        phone + password form used by every login page
 │   │   │   ├── RequireRole.jsx      blocks pages a role may not open
 │   │   │   └── UnauthorizedPage.jsx
 │   │   ├── styles/
 │   │   │   └── theme.css            ALL colours, fonts, sizes, spacing (one place to restyle)
-│   │   ├── components/              Button, Card, MapView, SeverityBadge
+│   │   ├── components/              Button, Card, PasswordInput, Logo, MapView, SeverityBadge
 │   │   └── services/
 │   │       ├── api.js               all REST calls to server
 │   │       ├── socket.js            one Socket.IO connection + auto-reconnect (NFR-5)
 │   │       ├── maps.js              address search + routes (OpenStreetMap)
 │   │       └── speech.js            speech-to-text + text-to-speech (browser)
 │   ├── caller/
+│   │   ├── login/                   caller login (/caller/login), callers only
 │   │   ├── signup/
+│   │   ├── dashboard/               caller home after signup/login (/caller/dashboard)
 │   │   ├── profile/
 │   │   ├── emergency/               voice/text intake, GPS, manual address fallback
 │   │   ├── tracking/                live ambulance map + ETA
 │   │   └── booking/                 scheduled transport
 │   ├── driver/
+│   │   ├── login/                   driver login (/driver/login), drivers only
 │   │   ├── signup/                  licence, vehicle no., BLS/ALS level
 │   │   ├── dashboard/               availability toggle, alert pop-up, chime, 20 s timer
 │   │   └── trip/                    incident details, navigation, status buttons
 │   ├── admin/
+│   │   ├── login/                   separate admin login (/admin/login), admins only
 │   │   ├── drivers/                 approve / deactivate
 │   │   ├── hospitals/               hospital directory + units
 │   │   ├── fleet-map/               live drivers map
