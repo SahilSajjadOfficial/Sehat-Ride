@@ -3,7 +3,7 @@ import { Navigate } from 'react-router';
 import Button from '../../shared/components/Button.jsx';
 import Card from '../../shared/components/Card.jsx';
 import LoginForm from '../../shared/auth/LoginForm.jsx';
-import { getSession, homePathFor, login, logout } from '../../shared/services/api.js';
+import { getSession, homePathFor, logout } from '../../shared/services/api.js';
 
 // Separate login page for admins only. Not linked from the public pages.
 export default function AdminLoginPage() {
@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
     <main className="page">
       <h1 className="page-title">SehatRide Admin — Log in</h1>
       <Card>
-        <LoginForm loginFn={(data) => login('admin', data)} onSuccess={setSession} />
+        <LoginForm role="admin" onSuccess={setSession} />
       </Card>
     </main>
   );

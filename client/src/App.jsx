@@ -7,6 +7,7 @@ import SignupPage from './caller/signup/SignupPage.jsx';
 import ProfilePage from './caller/profile/ProfilePage.jsx';
 import DashboardPage from './caller/dashboard/DashboardPage.jsx';
 import DriverLoginPage from './driver/login/DriverLoginPage.jsx';
+import DriverSignupPage from './driver/signup/DriverSignupPage.jsx';
 import AdminLoginPage from './admin/login/AdminLoginPage.jsx';
 
 // Page routes: which component shows for which URL, and which role may open it.
@@ -38,6 +39,7 @@ export default function App() {
 
       {/* Driver */}
       <Route path="/driver/login" element={<DriverLoginPage />} />
+      <Route path="/driver/signup" element={<DriverSignupPage />} />
 
       {/* Admin */}
       <Route path="/admin/login" element={<AdminLoginPage />} />

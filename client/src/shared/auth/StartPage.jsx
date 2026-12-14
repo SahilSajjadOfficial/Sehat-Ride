@@ -66,15 +66,20 @@ export default function StartPage() {
 
           <div className="start-divider"><span>OR</span></div>
 
-          {/* Driver card: look only for now; driver signup is built in feature 3. */}
-          <div className="start-driver-card">
+          {/* Driver card: the whole card is one link to driver registration. */}
+          <Link className="start-driver-card" to="/driver/signup">
             <span className="start-driver-icon"><SteeringWheel aria-hidden="true" /></span>
             <span className="start-driver-text">
               <span className="start-driver-label">For drivers</span>
               <span className="start-driver-title">Register as an ambulance driver</span>
             </span>
             <ChevronRight className="start-driver-chevron" aria-hidden="true" />
-          </div>
+          </Link>
+
+          {/* Returning drivers: the only way to their login page from here. */}
+          <p className="start-login">
+            Already a driver? <Link to="/driver/login">Log in</Link>
+          </p>
         </div>
       </section>
     </main>
