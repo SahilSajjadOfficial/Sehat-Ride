@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowLeft, Check, ChevronDown, CircleAlert, CircleCheck, CreditCard, IdCard, User } from 'lucide-react';
 import BrandPanel from '../../shared/components/BrandPanel.jsx';
 import SignupField from '../../shared/components/SignupField.jsx';
+import EquipmentChecklist from './EquipmentChecklist.jsx';
 import {
   cleanPhone,
   formatPhone,
@@ -26,6 +27,7 @@ const EMPTY = { fullName: '', phone: '', cnic: '', licence: '', city: '' };
 export default function DriverSignupPage() {
   const [form, setForm] = useState(EMPTY); // phone and cnic are kept as digits only
   const [touched, setTouched] = useState({}); // fields the user has left at least once
+  const [equipment, setEquipment] = useState([]); // ticked keys, e.g. ['oxygen', 'paramedic']
 
   // Current error for each field ('' = fine).
   const errors = {
@@ -135,6 +137,13 @@ export default function DriverSignupPage() {
                 onBlur={() => leave('city')}
                 status={cityStatus}
                 message={cityStatus === 'error' ? errors.city : ''}
+              />
+
+              <EquipmentChecklist
+                selected={equipment}
+                onChange={setEquipment}
+                // Only shown after Submit (the Submit button comes in a later step).
+                error=""
               />
             </FormSection>
           </form>

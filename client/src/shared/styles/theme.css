@@ -167,6 +167,9 @@
   --driver-ready-size: 16px;
   --driver-ready-title-size: 13px;
   --driver-footer-size: 15px;            /* small text at the bottom of the red panel */
+  --driver-checkbox-size: 22px;          /* equipment tick box */
+  --driver-checkbox-radius: 6px;
+  --driver-als-border: #bfe3c9;          /* green ALS badge border */
 }
 
 /* ---------- Base ---------- */
@@ -1558,4 +1561,108 @@ a.button {
   .signup-brand--top .signup-brand-footer {
     margin-top: auto;
   }
+}
+
+/* Equipment checklist (section 02): one row per item, red when ticked */
+.driver-equipment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.driver-equipment legend {
+  margin-bottom: var(--space-sm);
+  padding: 0;
+}
+
+.driver-option {
+  position: relative; /* anchors the invisible checkbox inside the row */
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--signup-input-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--signup-input-radius);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font-size: var(--signup-input-size);
+  cursor: pointer;
+}
+
+.driver-option--checked {
+  border-color: var(--color-brand);
+  background: var(--color-brand-tint);
+}
+
+/* The real checkbox stays in the page for keyboards and screen readers, but is invisible */
+.driver-option-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.driver-option:has(.driver-option-input:focus-visible) {
+  box-shadow: 0 0 0 var(--focus-ring) var(--color-brand-ring);
+}
+
+.driver-option-box {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--driver-checkbox-size);
+  height: var(--driver-checkbox-size);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--driver-checkbox-radius);
+  background: var(--color-bg);
+}
+
+.driver-option--checked .driver-option-box {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.driver-option-box svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+/* "Your ambulance qualifies as" badge: grey for BLS, green for ALS */
+.driver-level {
+  margin: var(--space-xs) 0 0;
+  padding: var(--space-md);
+  border: 1px solid var(--signup-card-border);
+  border-radius: var(--signup-input-radius);
+  background: var(--signup-card-bg);
+  color: var(--color-heading);
+  font-size: var(--signup-label-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.driver-level--als {
+  border-color: var(--driver-als-border);
+  background: var(--signup-green-faint);
+  color: var(--signup-green);
+}
+
+.driver-equipment-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-xs) 0 0;
+  color: var(--signup-error);
+  font-size: var(--signup-message-size);
+}
+
+.driver-equipment-error svg {
+  flex-shrink: 0;
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
 }
