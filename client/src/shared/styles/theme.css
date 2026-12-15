@@ -170,6 +170,14 @@
   --driver-checkbox-size: 22px;          /* equipment tick box */
   --driver-checkbox-radius: 6px;
   --driver-als-border: #bfe3c9;          /* green ALS badge border */
+  --driver-dropzone-height: 132px;       /* empty upload box */
+  --driver-dropzone-bg: #fafafa;
+  --driver-upload-tile: 40px;            /* pink square around the upload arrow */
+  --driver-progress-height: 4px;
+  --driver-photo-radius: 12px;
+  --driver-photo-bg: #ededee;            /* behind a thumbnail while it loads */
+  --driver-photo-remove: 28px;           /* round "x" button on a thumbnail */
+  --driver-photo-remove-bg: rgba(20, 20, 20, 0.7);
 }
 
 /* ---------- Base ---------- */
@@ -1599,15 +1607,15 @@ a.button {
   background: var(--color-brand-tint);
 }
 
-/* The real checkbox stays in the page for keyboards and screen readers, but is invisible */
-.driver-option-input {
+/* The real checkbox / file input stays in the page for keyboards and screen readers, but is invisible */
+.driver-hidden-input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-.driver-option:has(.driver-option-input:focus-visible) {
+.driver-option:has(.driver-hidden-input:focus-visible) {
   box-shadow: 0 0 0 var(--focus-ring) var(--color-brand-ring);
 }
 
@@ -1665,4 +1673,242 @@ a.button {
   flex-shrink: 0;
   width: var(--signup-check-size);
   height: var(--signup-check-size);
+}
+
+/* Document uploads (section 03) */
+.driver-upload {
+  position: relative; /* anchors the invisible file input */
+}
+
+/* Empty: dashed box with a pink upload tile */
+.driver-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--driver-dropzone-height);
+  padding: var(--space-lg);
+  border: 1px dashed var(--signup-field-border);
+  border-radius: var(--signup-input-radius);
+  background: var(--driver-dropzone-bg);
+  color: var(--color-text-soft);
+  font-size: var(--signup-label-size);
+  text-align: center;
+  cursor: pointer;
+}
+
+.driver-dropzone strong {
+  color: var(--color-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.driver-dropzone:hover,
+.driver-upload:has(.driver-hidden-input:focus-visible) .driver-dropzone {
+  border-color: var(--color-brand);
+}
+
+.driver-upload:has(.driver-hidden-input:focus-visible) .driver-dropzone {
+  box-shadow: 0 0 0 var(--focus-ring) var(--color-brand-ring);
+}
+
+.driver-dropzone--error {
+  border-color: var(--signup-error);
+}
+
+.driver-dropzone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--driver-upload-tile);
+  height: var(--driver-upload-tile);
+  border-radius: var(--signup-feature-radius);
+  background: var(--color-brand-tint-strong);
+  color: var(--color-brand);
+}
+
+.driver-dropzone-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.driver-dropzone-hint {
+  font-size: var(--signup-message-size);
+}
+
+/* A chosen file (green) or one being sent (progress bar) */
+.driver-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--signup-input-height);
+  padding: var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--signup-input-radius);
+  background: var(--color-bg);
+}
+
+.driver-file--done {
+  border-color: var(--driver-als-border);
+  background: var(--signup-green-faint);
+}
+
+.driver-file-icon {
+  flex-shrink: 0;
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+  color: var(--color-text-soft);
+}
+
+.driver-file-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.driver-file-name {
+  overflow: hidden;
+  color: var(--color-heading);
+  font-size: var(--signup-label-size);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.driver-file-size,
+.driver-progress-number {
+  color: var(--color-text-soft);
+  font-size: var(--signup-message-size);
+}
+
+.driver-progress {
+  height: var(--driver-progress-height);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--signup-bar-empty);
+}
+
+.driver-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--color-brand);
+}
+
+.driver-file-remove {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--signup-error);
+  cursor: pointer;
+}
+
+.driver-file-remove svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+/* Refused file: "File is too large" + Try again */
+.driver-rejected {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--signup-error-border);
+  border-radius: var(--signup-input-radius);
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.driver-rejected-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-size: var(--signup-message-size);
+}
+
+.driver-rejected-text strong {
+  font-size: var(--signup-label-size);
+}
+
+.driver-upload-alert {
+  margin: 0;
+}
+
+/* Ambulance photos: thumbnails in a row of three, plus an "Add" tile */
+.driver-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.driver-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--driver-photo-radius);
+  background: var(--driver-photo-bg);
+}
+
+.driver-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.driver-photo-remove {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--driver-photo-remove);
+  height: var(--driver-photo-remove);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--driver-photo-remove-bg);
+  color: var(--color-on-brand);
+  cursor: pointer;
+}
+
+.driver-photo-remove svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+.driver-photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  aspect-ratio: 1;
+  border: 1px dashed var(--signup-field-border);
+  border-radius: var(--driver-photo-radius);
+  color: var(--color-text-soft);
+  font-size: var(--signup-label-size);
+  cursor: pointer;
+}
+
+.driver-photo-add:hover,
+.driver-upload:has(.driver-hidden-input:focus-visible) .driver-photo-add {
+  border-color: var(--color-brand);
+}
+
+.driver-photo-add svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
 }

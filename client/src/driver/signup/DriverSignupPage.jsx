@@ -4,6 +4,8 @@ import { ArrowLeft, Check, ChevronDown, CircleAlert, CircleCheck, CreditCard, Id
 import BrandPanel from '../../shared/components/BrandPanel.jsx';
 import SignupField from '../../shared/components/SignupField.jsx';
 import EquipmentChecklist from './EquipmentChecklist.jsx';
+import DocumentUpload from './DocumentUpload.jsx';
+import AmbulancePhotos from './AmbulancePhotos.jsx';
 import {
   cleanPhone,
   formatPhone,
@@ -13,6 +15,7 @@ import {
 } from '../../shared/auth/signupRules.js';
 import {
   CITIES,
+  DOCUMENT_TYPES,
   cleanCnic,
   formatCnic,
   validateCity,
@@ -22,12 +25,21 @@ import {
 
 const EMPTY = { fullName: '', phone: '', cnic: '', licence: '', city: '' };
 
+// The three required documents. label = what the page shows above each box.
+const DOCUMENTS = [
+  { key: 'cnicFront', label: 'CNIC (front)' },
+  { key: 'cnicBack', label: 'CNIC (back)' },
+  { key: 'licence', label: 'Driving licence' },
+];
+
 // Driver registration. Design: docs/ui/screens/Register as a driver.png (form + every state).
 // Errors wait until you leave a field; "valid" shows straight away (same as caller signup).
 export default function DriverSignupPage() {
   const [form, setForm] = useState(EMPTY); // phone and cnic are kept as digits only
   const [touched, setTouched] = useState({}); // fields the user has left at least once
   const [equipment, setEquipment] = useState([]); // ticked keys, e.g. ['oxygen', 'paramedic']
+  const [documents, setDocuments] = useState({ cnicFront: null, cnicBack: null, licence: null }); // Files
+  const [photos, setPhotos] = useState([]); // ambulance photo Files
 
   // Current error for each field ('' = fine).
   const errors = {
@@ -145,6 +157,21 @@ export default function DriverSignupPage() {
                 // Only shown after Submit (the Submit button comes in a later step).
                 error=""
               />
+            </FormSection>
+
+            <FormSection title="Documents" hint="Clear photos or scans, so we can verify you">
+              {DOCUMENTS.map(({ key, label }) => (
+                <DocumentUpload
+                  key={key}
+                  label={label}
+                  file={documents[key]}
+                  onChange={(file) => setDocuments({ ...documents, [key]: file })}
+                  allowedTypes={DOCUMENT_TYPES}
+                  hint="JPG, PNG or PDF · up to 5 MB"
+                />
+              ))}
+
+              <AmbulancePhotos photos={photos} onChange={setPhotos} />
             </FormSection>
           </form>
         </div>

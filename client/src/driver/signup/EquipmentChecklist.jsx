@@ -30,7 +30,7 @@ export default function EquipmentChecklist({ selected, onChange, error }) {
           <label key={key} className={`driver-option ${checked ? 'driver-option--checked' : ''}`}>
             <input
               type="checkbox"
-              className="driver-option-input"
+              className="driver-hidden-input"
               checked={checked}
               onChange={() => toggle(key)}
             />
