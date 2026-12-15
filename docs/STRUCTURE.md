@@ -48,7 +48,7 @@ client/
 │   │   └── booking/                 scheduled transport
 │   ├── driver/
 │   │   ├── login/                   driver login (/driver/login), drivers only
-│   │   ├── signup/                  licence, vehicle no., BLS/ALS level
+│   │   ├── signup/                  CNIC, licence, city, equipment → BLS/ALS, documents
 │   │   ├── dashboard/               availability toggle, alert pop-up, chime, 20 s timer
 │   │   └── trip/                    incident details, navigation, status buttons
 │   ├── admin/
@@ -148,7 +148,7 @@ database/
 | Table | Holds | Key columns |
 |---|---|---|
 | users | every account | role: caller / driver / admin |
-| driver_profiles | driver + their ambulance (one each) | licence_no, vehicle_no, level BLS/ALS, approval: pending/approved/inactive, duty: available/en_route/offline, location |
+| driver_profiles | driver + their ambulance (one each) | cnic, licence_no, city, equipment, level BLS/ALS, cnic_front / cnic_back / licence document paths, ambulance photo paths, approval: pending/approved/inactive, duty: available/en_route/offline, location |
 | specialty_units | catalogue of units | name |
 | hospitals | registry | name, location, ed_tier, is_active |
 | hospital_units | which hospital has which unit | hospital_id, unit_id, is_active |
