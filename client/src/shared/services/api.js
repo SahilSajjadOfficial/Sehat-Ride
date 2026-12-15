@@ -65,6 +65,52 @@ export async function register({ fullName, phone, password }) {
   return session;
 }
 
+// Driver signup: the form plus the document and photo files.
+// Uses XMLHttpRequest (not fetch) because only XHR reports upload progress.
+// onProgress(0–100) is called while the files are sent. No session is saved:
+// a new driver must wait for an admin to approve them before logging in.
+export function registerDriver(form, onProgress) {
+  const body = new FormData();
+  body.append('fullName', form.fullName);
+  body.append('phone', form.phone);
+  body.append('cnic', form.cnic);
+  body.append('licenceNo', form.licenceNo);
+  body.append('city', form.city);
+  form.equipment.forEach((item) => body.append('equipment', item));
+  body.append('password', form.password);
+  body.append('cnicFront', form.cnicFront);
+  body.append('cnicBack', form.cnicBack);
+  body.append('licence', form.licence);
+  form.photos.forEach((photo) => body.append('photos', photo));
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/auth/driver/register');
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
+    };
+
+    // Never reached the server: same message as request() above (no status = network problem).
+    xhr.onerror = () => reject(new Error('Cannot reach the server. Check your internet connection.'));
+
+    xhr.onload = () => {
+      let data = {};
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch {
+        // empty or non-JSON body → keep {}
+      }
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(data);
+      const error = new Error(data.error || 'Something went wrong');
+      error.status = xhr.status;
+      reject(error);
+    };
+
+    xhr.send(body);
+  });
+}
+
 // role = which login door: 'caller', 'driver' or 'admin'. Each door only accepts its own role.
 export async function login(role, { phone, password }) {
   const session = await request(`/auth/${role}/login`, {
