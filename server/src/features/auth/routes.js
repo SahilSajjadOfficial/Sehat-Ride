@@ -1,6 +1,11 @@
 import { Router } from 'express';
+import { randomUUID } from 'node:crypto';
+import { unlink } from 'node:fs/promises';
+import path from 'node:path';
+import multer from 'multer';
 import { z } from 'zod';
-import { registerCaller, login } from './service.js';
+import { registerCaller, registerDriver, login } from './service.js';
+import { httpError } from '../../middleware/errorHandler.js';
 
 // Shared rules, also used by the profile feature.
 export const fullNameSchema = z
@@ -60,6 +65,94 @@ const registerSchema = z.object({
   password: signupPasswordSchema,
 });
 
+// ---------- Driver signup (docs/ui/screens/Register as a driver.png) ----------
+// Same lists as client/src/driver/signup/driverSignupRules.js.
+
+const CITIES = ['Peshawar', 'Mardan', 'Islamabad', 'Rawalpindi', 'Lahore', 'Karachi'];
+const EQUIPMENT = ['oxygen', 'stretcher', 'defibrillator', 'iv_medicines', 'paramedic'];
+
+const driverRegisterSchema = z.object({
+  fullName: signupFullNameSchema,
+  phone: phoneSchema,
+  password: signupPasswordSchema,
+  cnic: z.string({ error: 'Enter your CNIC number' }).regex(/^\d{13}$/, 'CNIC must be 13 digits'),
+  licenceNo: z
+    .string({ error: 'Enter your driving licence number' })
+    .trim()
+    .min(1, 'Enter your driving licence number')
+    .max(50, 'Licence number is too long'),
+  city: z.enum(CITIES, { error: 'Select your city' }),
+  // A form sends one ticked item as a string and several as a list: always make it a list.
+  equipment: z.preprocess(
+    (value) => (value === undefined ? [] : [value].flat()),
+    z.array(z.enum(EQUIPMENT, { error: 'Unknown equipment item' })).min(1, 'Tick at least one item'),
+  ),
+});
+
+// Uploaded files are saved in server/uploads/drivers/ (not committed to git).
+const UPLOAD_DIR = path.join(import.meta.dirname, '../../../uploads/drivers');
+const EXTENSIONS = { 'image/jpeg': '.jpg', 'image/png': '.png', 'application/pdf': '.pdf' };
+const DOCUMENT_FIELDS = ['cnicFront', 'cnicBack', 'licence'];
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB, same as the client
+const MIN_PHOTOS = 2;
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: UPLOAD_DIR,
+    // Random name, so two drivers' "cnic.jpg" never overwrite each other.
+    filename: (req, file, done) => done(null, `${randomUUID()}${EXTENSIONS[file.mimetype]}`),
+  }),
+  limits: { fileSize: MAX_FILE_SIZE },
+  // Documents may be JPG, PNG or PDF; ambulance photos only JPG or PNG.
+  fileFilter: (req, file, done) => {
+    const allowed = file.fieldname === 'photos' ? ['image/jpeg', 'image/png'] : Object.keys(EXTENSIONS);
+    if (allowed.includes(file.mimetype)) return done(null, true);
+    done(httpError(400, 'This file type is not allowed'));
+  },
+}).fields([
+  { name: 'cnicFront', maxCount: 1 },
+  { name: 'cnicBack', maxCount: 1 },
+  { name: 'licence', maxCount: 1 },
+  { name: 'photos', maxCount: 4 },
+]);
+
+// Runs multer and turns its errors (file too big, too many files) into a clear 400.
+function uploadDriverFiles(req, res, next) {
+  upload(req, res, (err) => {
+    if (err instanceof multer.MulterError) {
+      const message = err.code === 'LIMIT_FILE_SIZE'
+        ? 'File is too large. Maximum size is 5 MB'
+        : 'Too many files uploaded';
+      return next(httpError(400, message));
+    }
+    next(err);
+  });
+}
+
+// Checks every document and enough photos arrived; returns the paths to store.
+// Paths are relative to the server folder, e.g. "uploads/drivers/<id>.jpg".
+function driverFilePaths(files = {}) {
+  const stored = (file) => `uploads/drivers/${file.filename}`;
+  const labels = { cnicFront: 'CNIC (front)', cnicBack: 'CNIC (back)', licence: 'driving licence' };
+  for (const field of DOCUMENT_FIELDS) {
+    if (!files[field]) throw httpError(400, `Please upload your ${labels[field]}`);
+  }
+  const photos = files.photos ?? [];
+  if (photos.length < MIN_PHOTOS) throw httpError(400, `Add at least ${MIN_PHOTOS} ambulance photos`);
+  return {
+    cnicFront: stored(files.cnicFront[0]),
+    cnicBack: stored(files.cnicBack[0]),
+    licence: stored(files.licence[0]),
+    photos: photos.map(stored),
+  };
+}
+
+// If signup fails, delete the files that were already saved, so none are left orphaned.
+async function deleteUploads(files = {}) {
+  const all = Object.values(files).flat();
+  await Promise.all(all.map((file) => unlink(file.path).catch(() => {})));
+}
+
 const loginSchema = z.object({
   phone: phoneSchema,
   password: z.string({ error: 'Password is required' }).min(1, 'Password is required'),
@@ -67,11 +160,25 @@ const loginSchema = z.object({
 
 export const authRoutes = Router();
 
-// Anyone may sign up as a caller. (Driver signup is a separate feature.)
+// Anyone may sign up as a caller.
 authRoutes.post('/caller/register', async (req, res) => {
   const data = registerSchema.parse(req.body ?? {});
   const result = await registerCaller(data);
   res.status(201).json(result);
+});
+
+// Anyone may apply as a driver. Sent as multipart/form-data (text fields + files).
+// The account starts 'pending': no token is given until an admin approves it.
+authRoutes.post('/driver/register', uploadDriverFiles, async (req, res) => {
+  try {
+    const data = driverRegisterSchema.parse(req.body ?? {});
+    const files = driverFilePaths(req.files);
+    const result = await registerDriver(data, files);
+    res.status(201).json(result);
+  } catch (err) {
+    await deleteUploads(req.files);
+    throw err; // errorHandler sends the message
+  }
 });
 
 // One login door per role: /caller/login, /driver/login, /admin/login.

@@ -90,6 +90,7 @@ server/
 │   └── index.js             starts HTTP + Socket.IO
 ├── scripts/
 │   └── createAdmin.js       the only way to create an admin
+├── uploads/drivers/         driver documents + ambulance photos (multer; not committed)
 ├── .env.example
 └── package.json
 ```
