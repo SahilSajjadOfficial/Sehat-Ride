@@ -18,3 +18,17 @@ Only the feature marked CURRENT may be worked on.
 | 12 | Live fleet map | FR-5.2 | todo |
 | 13 | Dispatch logs search | FR-5.4 | todo |
 | 14 | UI polish pass (apply docs/ui/ideas.md) | NFR-3 | todo |
+
+## Future work (when the app is deployed for real, not part of the FYP build)
+
+Decided on 2026-12-21. Today the login (token + user) is kept in the browser's localStorage: one
+login per browser, shared by all its tabs, and other tabs reload when it changes.
+
+1. **Admin on its own address** (e.g. `admin.sehatride.pk`, public app on `sehatride.pk`).
+   Each address has its own storage, so an admin login and a driver/caller login on the same
+   computer never overwrite each other, and the admin panel can be limited to office networks.
+   Hosting setting only; no code change.
+2. **Login token in an httpOnly cookie** instead of localStorage, so page scripts can never read
+   (or steal) it. Add a short-lived access token (~15 min) + refresh token, so a stolen token
+   expires quickly. Changes login, logout and every request on server and client; may need a
+   cookie package (ask before adding to the stack).
