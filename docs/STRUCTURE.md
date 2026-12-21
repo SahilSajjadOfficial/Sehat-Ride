@@ -33,6 +33,7 @@ client/
 │   │   ├── styles/
 │   │   │   └── theme.css            ALL colours, fonts, sizes, spacing (one place to restyle)
 │   │   ├── components/              Button, Card, PasswordInput, Logo, MapView, SeverityBadge
+│   │   ├── equipment.js             ambulance equipment list (driver signup + admin driver details)
 │   │   └── services/
 │   │       ├── api.js               all REST calls to server
 │   │       ├── socket.js            one Socket.IO connection + auto-reconnect (NFR-5)
@@ -43,17 +44,21 @@ client/
 │   │   ├── signup/
 │   │   ├── dashboard/               caller home after signup/login (/caller/dashboard)
 │   │   ├── profile/
+│   │   ├── banned/                  "your account is suspended" (shown at login or next request)
 │   │   ├── emergency/               voice/text intake, GPS, manual address fallback
 │   │   ├── tracking/                live ambulance map + ETA
 │   │   └── booking/                 scheduled transport
 │   ├── driver/
 │   │   ├── login/                   driver login (/driver/login), drivers only
-│   │   ├── signup/                  licence, vehicle no., BLS/ALS level
+│   │   ├── signup/                  CNIC, licence, city, equipment → BLS/ALS, documents
+│   │   ├── banned/                  "your driver account is suspended"
 │   │   ├── dashboard/               availability toggle, alert pop-up, chime, 20 s timer
 │   │   └── trip/                    incident details, navigation, status buttons
 │   ├── admin/
 │   │   ├── login/                   separate admin login (/admin/login), admins only
-│   │   ├── drivers/                 approve / deactivate
+│   │   ├── dashboard/               sidebar layout + Overview (/admin)
+│   │   ├── drivers/                 approve / reject (with reasons) applications, ban / reinstate drivers
+│   │   ├── callers/                 ban / reinstate callers
 │   │   ├── hospitals/               hospital directory + units
 │   │   ├── fleet-map/               live drivers map
 │   │   └── logs/                    search dispatch history
@@ -74,6 +79,7 @@ server/
 │   │   ├── auth/            register, login, JWT
 │   │   ├── profile/         caller profile view/update
 │   │   ├── drivers/         driver details, approval, availability
+│   │   ├── callers/         admin list of callers, ban / reinstate
 │   │   ├── hospitals/       hospital + specialist unit CRUD
 │   │   ├── emergencies/     create request, trip status, history search
 │   │   │   └── aiClient.js  calls ai-service /api/v1/triage
@@ -90,6 +96,7 @@ server/
 │   └── index.js             starts HTTP + Socket.IO
 ├── scripts/
 │   └── createAdmin.js       the only way to create an admin
+├── uploads/drivers/         driver documents + ambulance photos (multer; not committed)
 ├── .env.example
 └── package.json
 ```
@@ -136,10 +143,12 @@ database/
 │   ├── 001_extensions.sql       PostGIS
 │   ├── 002_users.sql
 │   ├── 003_driver_profiles.sql
-│   ├── 004_hospitals.sql        specialty_units, hospitals, hospital_units
-│   ├── 005_emergencies.sql
-│   ├── 006_dispatch_attempts.sql
-│   └── 007_bookings.sql
+│   ├── 004_users_banned.sql     users.is_banned (admin bans a caller)
+│   ├── 005_driver_rejection.sql approval 'rejected' + rejection_reasons, rejection_note
+│   ├── 006_hospitals.sql        specialty_units, hospitals, hospital_units
+│   ├── 007_emergencies.sql
+│   ├── 008_dispatch_attempts.sql
+│   └── 009_bookings.sql
 └── seeds/
     ├── 001_specialty_units.sql  Burn Centre, Cardiac Cath Lab, Trauma ICU, Stroke Unit, ...
     └── 002_hospitals.sql        real Peshawar hospitals + their units
@@ -147,8 +156,8 @@ database/
 
 | Table | Holds | Key columns |
 |---|---|---|
-| users | every account | role: caller / driver / admin |
-| driver_profiles | driver + their ambulance (one each) | licence_no, vehicle_no, level BLS/ALS, approval: pending/approved/inactive, duty: available/en_route/offline, location |
+| users | every account | role: caller / driver / admin, is_banned (callers) |
+| driver_profiles | driver + their ambulance (one each) | cnic, licence_no, city, equipment, level BLS/ALS, cnic_front / cnic_back / licence document paths, ambulance photo paths, approval: pending/approved/inactive/rejected (inactive = banned by admin), rejection_reasons + rejection_note, duty: available/en_route/offline, location |
 | specialty_units | catalogue of units | name |
 | hospitals | registry | name, location, ed_tier, is_active |
 | hospital_units | which hospital has which unit | hospital_id, unit_id, is_active |

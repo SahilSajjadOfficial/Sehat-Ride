@@ -3,6 +3,8 @@ import { pool } from './db.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { authRoutes } from './features/auth/routes.js';
 import { profileRoutes } from './features/profile/routes.js';
+import { driverRoutes } from './features/drivers/routes.js';
+import { callerRoutes } from './features/callers/routes.js';
 
 // Builds the Express app but does not start it, so tests can use it directly.
 export const app = express();
@@ -22,6 +24,8 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/api/drivers', driverRoutes);
+app.use('/api/callers', callerRoutes);
 
 // Must be added after all routes.
 app.use(errorHandler);
