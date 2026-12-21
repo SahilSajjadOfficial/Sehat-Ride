@@ -193,7 +193,19 @@ describe('driver approval at login', () => {
     const res = await loginAt('driver');
 
     expect(res.status).toBe(403);
-    expect(res.body.error).toBe('Your driver account has been deactivated. Please contact support.');
+    expect(res.body).toEqual({ error: 'Your driver account is suspended', code: 'banned' });
+  });
+
+  it('refuses a banned caller with 403 + code banned (client shows the banned screen)', async () => {
+    const passwordHash = await bcrypt.hash('secret123', 10);
+    vi.spyOn(pool, 'query').mockResolvedValue({
+      rows: [{ ...savedRow, role: 'caller', password_hash: passwordHash, is_banned: true, approval: null }],
+    });
+
+    const res = await loginAt('caller');
+
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({ error: 'Your account is suspended', code: 'banned' });
   });
 
   it('gives a pending driver with a wrong password the usual 401 (status stays hidden)', async () => {
@@ -240,9 +252,11 @@ function driverApplication({ skip = [], fields = {}, photoCount = 2 } = {}) {
 }
 
 // Fakes the one database connection the transaction uses. failOn = SQL text that should throw.
-function mockTransaction(failOn, error) {
+// existing = the account already using this phone (for resubmitting), or none.
+function mockTransaction(failOn, error, existing = null) {
   const query = vi.fn(async (sql) => {
     if (failOn && sql.includes(failOn)) throw error;
+    if (sql.includes('WHERE u.phone = $1')) return { rows: existing ? [existing] : [] };
     if (sql.includes('INSERT INTO users')) return { rows: [{ ...savedRow, id: 7, role: 'driver' }] };
     return { rows: [] };
   });
@@ -257,7 +271,10 @@ const SERVER_DIR = path.join(import.meta.dirname, '../../..');
 let lastTransaction = null;
 
 async function deleteSavedTestFiles() {
-  const profileInsert = lastTransaction?.mock.calls.find(([sql]) => sql.includes('INSERT INTO driver_profiles'));
+  // New application (INSERT) or resubmitted one (UPDATE): both have the file paths at positions 6–9.
+  const profileInsert = lastTransaction?.mock.calls.find(
+    ([sql]) => sql.includes('INSERT INTO driver_profiles') || sql.includes('UPDATE driver_profiles'),
+  );
   lastTransaction = null;
   if (!profileInsert) return;
   const [, , , , , , front, back, licence, photos] = profileInsert[1];
@@ -266,6 +283,9 @@ async function deleteSavedTestFiles() {
 }
 
 const sqlOf = (query) => query.mock.calls.map(([sql]) => sql.trim().split(/\s+/).slice(0, 3).join(' '));
+
+// The values sent with the first query containing this SQL text.
+const valuesOf = (query, text) => query.mock.calls.find(([sql]) => sql.includes(text))[1];
 
 describe('POST /api/auth/driver/register', () => {
   afterEach(deleteSavedTestFiles);
@@ -277,8 +297,10 @@ describe('POST /api/auth/driver/register', () => {
 
     expect(res.status).toBe(201);
     expect(res.body).toEqual({ approval: 'pending' });
-    expect(sqlOf(query)).toEqual(['BEGIN', 'INSERT INTO users', 'INSERT INTO driver_profiles', 'COMMIT']);
-    expect(query.mock.calls[1][1][3]).toBe('driver'); // role
+    expect(sqlOf(query)).toEqual([
+      'BEGIN', 'SELECT u.id, u.password_hash,', 'INSERT INTO users', 'INSERT INTO driver_profiles', 'COMMIT',
+    ]);
+    expect(valuesOf(query, 'INSERT INTO users')[3]).toBe('driver'); // role
   });
 
   it('works out ALS on the server from defibrillator + paramedic', async () => {
@@ -286,7 +308,7 @@ describe('POST /api/auth/driver/register', () => {
 
     await driverApplication();
 
-    const profileValues = query.mock.calls[2][1];
+    const profileValues = valuesOf(query, 'INSERT INTO driver_profiles');
     expect(profileValues[4]).toEqual(['oxygen', 'defibrillator', 'paramedic']);
     expect(profileValues[5]).toBe('ALS');
     expect(profileValues[9]).toHaveLength(2); // photo paths
@@ -308,8 +330,8 @@ describe('POST /api/auth/driver/register', () => {
       .attach('photos', jpg, { filename: 'p2.jpg', contentType: 'image/jpeg' });
 
     expect(res.status).toBe(201);
-    expect(query.mock.calls[2][1][4]).toEqual(['oxygen']);
-    expect(query.mock.calls[2][1][5]).toBe('BLS');
+    expect(valuesOf(query, 'INSERT INTO driver_profiles')[4]).toEqual(['oxygen']);
+    expect(valuesOf(query, 'INSERT INTO driver_profiles')[5]).toBe('BLS');
   });
 
   it.each([
@@ -364,5 +386,71 @@ describe('POST /api/auth/driver/register', () => {
     expect(res.status).toBe(409);
     expect(res.body.error).toBe('This CNIC is already registered');
     expect(sqlOf(query)).toContain('ROLLBACK');
+  });
+});
+
+// After a rejection the driver fills the form again with the same phone + password.
+describe('resubmitting a rejected application', () => {
+  afterEach(deleteSavedTestFiles);
+
+  async function existingDriver(approval) {
+    return {
+      id: 7, approval, password_hash: await bcrypt.hash('Secret@123', 10),
+      cnic_front_path: 'uploads/drivers/old-front.jpg', cnic_back_path: 'uploads/drivers/old-back.jpg',
+      licence_path: 'uploads/drivers/old-licence.pdf', photo_paths: ['uploads/drivers/old-1.jpg'],
+    };
+  }
+
+  it('replaces the rejected application and sends it back to pending', async () => {
+    const query = mockTransaction(null, null, await existingDriver('rejected'));
+
+    const res = await driverApplication();
+
+    expect(res.status).toBe(201);
+    expect(sqlOf(query)).not.toContain('INSERT INTO users'); // same account, no new one
+    const sql = query.mock.calls.find(([text]) => text.includes('UPDATE driver_profiles'))[0];
+    expect(sql).toContain("approval = 'pending'");
+    expect(sql).toContain('rejection_reasons = NULL');
+    expect(valuesOf(query, 'UPDATE driver_profiles')[0]).toBe(7);
+  });
+
+  it('refuses a wrong password with 409 (someone else cannot take over the application)', async () => {
+    const query = mockTransaction(null, null, await existingDriver('rejected'));
+
+    const res = await driverApplication({ fields: { password: 'Other@1234' } });
+
+    expect(res.status).toBe(409);
+    expect(res.body.error).toContain('use the same password to resubmit');
+    expect(sqlOf(query)).toContain('ROLLBACK');
+  });
+
+  it('refuses a phone whose application is not rejected', async () => {
+    mockTransaction(null, null, await existingDriver('pending'));
+
+    const res = await driverApplication();
+
+    expect(res.status).toBe(409);
+  });
+});
+
+describe('rejected driver at login', () => {
+  it('gets 403 with code rejected and the reasons to fix', async () => {
+    const passwordHash = await bcrypt.hash('secret123', 10);
+    vi.spyOn(pool, 'query').mockResolvedValue({
+      rows: [{
+        ...savedRow, role: 'driver', password_hash: passwordHash, approval: 'rejected',
+        rejection_reasons: ['CNIC photo is unclear or cut off'], rejection_note: 'Retake in daylight',
+      }],
+    });
+
+    const res = await loginAt('driver');
+
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({
+      error: 'Your application needs changes',
+      code: 'rejected',
+      reasons: ['CNIC photo is unclear or cut off'],
+      note: 'Retake in daylight',
+    });
   });
 });

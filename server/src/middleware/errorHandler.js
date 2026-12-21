@@ -1,9 +1,13 @@
 import { ZodError } from 'zod';
 
 // Creates an "expected" error with an HTTP status, e.g. httpError(409, 'Phone already registered').
-export function httpError(status, message) {
+// code (optional) is a fixed word the client can check, e.g. 'banned' → show the banned screen.
+// extra (optional) is more data for the client, e.g. { reasons } for a rejected driver.
+export function httpError(status, message, code, extra) {
   const err = new Error(message);
   err.status = status;
+  if (code) err.code = code;
+  if (extra) err.extra = extra;
   return err;
 }
 
@@ -16,7 +20,9 @@ export function errorHandler(err, req, res, next) {
 
   // Expected errors (400-499) are safe to show the user.
   if (err.status && err.status < 500) {
-    return res.status(err.status).json({ error: err.message });
+    const body = { error: err.message, ...err.extra };
+    if (err.code) body.code = err.code;
+    return res.status(err.status).json(body);
   }
 
   // Anything else is a bug: log it for us, send a plain message (no stack trace).
