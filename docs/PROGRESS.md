@@ -6,8 +6,8 @@ Only the feature marked CURRENT may be worked on.
 |---|---|---|---|
 | 1 | Server running + database connection | — | done |
 | 2 | Login / signup / roles | FR-1.1, NFR-7 | done |
-| 3 | Driver signup + admin approval | FR-5.1 | CURRENT |
-| 4 | Hospitals + specialist units (+ seed data) | FR-5.3 | todo |
+| 3 | Driver signup + admin approval | FR-5.1 | done |
+| 4 | Hospitals + specialist units (+ seed data) | FR-5.3 | CURRENT |
 | 5 | Text emergency request + location | FR-1.3, FR-1.5 | todo |
 | 6 | AI service: triage + hospital matching | FR-2.1–2.4, NFR-1 | todo |
 | 7 | Dispatch + driver alert (accept/reject) | FR-3.1–3.3, FR-4.1, FR-4.2 | todo |
