@@ -187,6 +187,97 @@
   --driver-photo-bg: #ededee;            /* behind a thumbnail while it loads */
   --driver-photo-remove: 28px;           /* round "x" button on a thumbnail */
   --driver-photo-remove-bg: rgba(20, 20, 20, 0.7);
+
+  /* Admin dashboard (docs/ui/screens/Admin dashboard*.png) */
+  --admin-sidebar-bg: #1b1b1b;
+  --admin-sidebar-active: #2e2e2e;       /* highlighted section + admin box */
+  --admin-sidebar-text: #e4e4e7;
+  --admin-sidebar-muted: #9a9a9f;        /* "ADMIN" label, "Admin" role line */
+  --admin-page-bg: #f5f5f5;
+  --admin-sidebar-width: 260px;
+  --admin-sidebar-padding: 20px;
+  --admin-logo-width: 82px;
+  --admin-label-size: 13px;
+  --admin-label-spacing: 0.12em;
+  --admin-nav-size: 16px;
+  --admin-nav-height: 48px;
+  --admin-nav-radius: 12px;
+  --admin-nav-icon: 20px;
+  --admin-avatar: 36px;
+  --admin-user-size: 15px;
+  --admin-user-role-size: 13px;
+  --admin-main-padding: 32px 40px;
+
+  /* Admin login (docs/ui/screens/Admin login.png) + dark panel (Driver banned.png) */
+  --dark-panel-bg: #1b1b1b;
+  --dark-chip-bg: #3a3a3a;               /* "ADMIN CONSOLE" chip */
+  --dark-panel-muted: #a1a1a6;           /* footer line on the dark panel */
+  --dark-button-hover: #000000;
+  --dark-button-shadow: none;
+  --admin-login-icon: 56px;
+  --admin-login-icon-glyph: 26px;
+  --admin-login-icon-radius: 14px;
+  --admin-login-icon-bg: #f1f1f2;
+
+  /* Admin pages: header, stat cards, lists (Admin dashboard*.png) */
+  --admin-card-bg: #ffffff;
+  --admin-card-border: #ebebeb;
+  --admin-card-radius: 16px;
+  --admin-avatar-bg: #f1f1f2;
+  --admin-avatar-text: #6b6b6b;
+  --admin-title-size: 34px;
+  --admin-subtitle-size: 16px;
+  --admin-search-width: 260px;
+  --admin-search-height: 44px;
+  --admin-stat-label-size: 15px;
+  --admin-stat-value-size: 40px;
+  --admin-panel-title-size: 20px;
+  --admin-row-avatar: 40px;
+  --admin-row-name-size: 17px;
+  --admin-row-meta-size: 15px;
+  --admin-button-height: 38px;
+  --admin-button-radius: 10px;
+  --admin-button-size: 15px;
+  --admin-badge: 22px;
+  --admin-badge-size: 13px;
+  --admin-empty-icon: 48px;
+
+  /* Admin buttons, badges, pop-ups and toast (Admin dashboard — all states.png) */
+  --admin-approve: #1e7d3c;              /* green Approve button */
+  --admin-approve-hover: #17652f;
+  --admin-danger-border: #f3c4c9;        /* red-outlined Reject / Ban */
+  --admin-level-size: 12px;
+  --admin-dialog-width: 380px;
+  --admin-dialog-wide-width: 720px;
+  --admin-dialog-radius: 20px;
+  --admin-dialog-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --admin-dialog-backdrop: rgba(20, 20, 20, 0.45);
+  --admin-dialog-icon: 48px;
+  --admin-dialog-icon-radius: 12px;
+  --admin-dialog-title-size: 22px;
+  --admin-dialog-button-height: 48px;
+  --admin-file-height: 150px;
+  --admin-toast-bg: #1b1b1b;
+  --admin-toast-tick: #4ade80;
+  --admin-toast-size: 15px;
+  --admin-status-size: 13px;
+
+  /* Banned screens (docs/ui/screens/Caller banned.png, Driver banned.png) */
+  --banned-icon: 96px;
+  --banned-icon-glyph: 44px;
+  --banned-title-size: 40px;
+  --banned-title-size-mobile: 30px;
+  --banned-box-radius: 16px;
+  --banned-box-tile: 44px;
+  --banned-box-tile-radius: 10px;
+
+  /* Reject with reasons (admin pop-up) + driver "needs changes" screen (no PNG) */
+  --reject-check-size: 18px;
+  --reject-note-height: 84px;
+
+  /* Driver details pop-up */
+  --details-heading-size: 15px;
+  --admin-pending-bg: #fdf3e8;
 }
 
 /* ---------- Base ---------- */
@@ -2037,5 +2128,1040 @@ a.button {
 }
 
 .driver-verified + .signup-success-title {
+  margin-top: var(--space-md);
+}
+
+/* ---------- Admin dashboard (docs/ui/screens/Admin dashboard*.png) ---------- */
+/* Dark sidebar on the left, light grey page on the right. */
+
+.admin-page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--admin-page-bg);
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--admin-sidebar-width);
+  height: 100vh;
+  padding: var(--admin-sidebar-padding);
+  background: var(--admin-sidebar-bg);
+  color: var(--admin-sidebar-text);
+}
+
+/* Logo + "ADMIN": white logo parts, cut-outs in the sidebar colour */
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.admin-brand .logo {
+  width: var(--admin-logo-width);
+  margin: 0;
+}
+
+.admin-brand .logo-bg {
+  fill: var(--admin-sidebar-bg);
+}
+
+.admin-brand-label {
+  color: var(--admin-sidebar-muted);
+  font-size: var(--admin-label-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--admin-label-spacing);
+  text-transform: uppercase;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--admin-nav-height);
+  padding: 0 var(--space-md);
+  border-radius: var(--admin-nav-radius);
+  color: var(--admin-sidebar-text);
+  font-size: var(--admin-nav-size);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.admin-nav-item svg {
+  width: var(--admin-nav-icon);
+  height: var(--admin-nav-icon);
+  flex-shrink: 0;
+}
+
+.admin-nav-item:hover,
+.admin-nav-item.active {
+  background: var(--admin-sidebar-active);
+  color: var(--color-on-brand);
+}
+
+/* Admin name + log out, pinned to the bottom */
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: auto;
+  padding: var(--space-md);
+  border-radius: var(--admin-nav-radius);
+  background: var(--admin-sidebar-active);
+}
+
+.admin-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--admin-avatar);
+  height: var(--admin-avatar);
+  border-radius: 50%;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-user-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-user-name,
+.admin-user-role {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-user-name {
+  color: var(--color-on-brand);
+  font-size: var(--admin-user-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-user-role {
+  color: var(--admin-sidebar-muted);
+  font-size: var(--admin-user-role-size);
+}
+
+.admin-logout {
+  display: grid;
+  place-items: center;
+  width: var(--admin-nav-height);
+  height: var(--admin-nav-height);
+  border: 0;
+  border-radius: var(--admin-nav-radius);
+  background: none;
+  color: var(--admin-sidebar-muted);
+  cursor: pointer;
+}
+
+.admin-logout:hover {
+  color: var(--color-on-brand);
+}
+
+.admin-logout svg {
+  width: var(--admin-nav-icon);
+  height: var(--admin-nav-icon);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--admin-main-padding);
+}
+
+/* ---------- Admin login (docs/ui/screens/Admin login.png) ---------- */
+/* Black panel instead of red: also used by the driver "account suspended" screen. */
+
+.signup-brand--dark {
+  background: var(--dark-panel-bg);
+}
+
+.signup-brand--dark .logo-bg {
+  fill: var(--dark-panel-bg);
+}
+
+/* "Ride" pill: red with white text on the black panel */
+.signup-brand--dark .signup-wordmark-pill {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* Tagline becomes a grey chip, e.g. "ADMIN CONSOLE" */
+.signup-brand--dark .signup-brand-tagline {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--dark-chip-bg);
+  letter-spacing: var(--admin-label-spacing);
+}
+
+.signup-brand--dark .driver-brand-footer {
+  color: var(--dark-panel-muted);
+}
+
+/* Left-aligned header with a grey shield tile (the caller login is centred) */
+.admin-login-header {
+  margin-bottom: var(--space-lg);
+}
+
+.admin-login-icon {
+  display: grid;
+  place-items: center;
+  width: var(--admin-login-icon);
+  height: var(--admin-login-icon);
+  border-radius: var(--admin-login-icon-radius);
+  background: var(--admin-login-icon-bg);
+  color: var(--color-heading);
+}
+
+.admin-login-icon svg {
+  width: var(--admin-login-icon-glyph);
+  height: var(--admin-login-icon-glyph);
+}
+
+.login-forgot--muted {
+  color: var(--color-text-soft);
+  font-weight: var(--font-weight-semibold);
+}
+
+.signup-button--dark {
+  background: var(--dark-panel-bg);
+  box-shadow: var(--dark-button-shadow);
+}
+
+.signup-button--dark:hover,
+.signup-button--dark:active {
+  background: var(--dark-button-hover);
+}
+
+/* ---------- Admin pages: header, stats, lists (Admin dashboard*.png) ---------- */
+
+/* Red count on "Driver approvals" in the sidebar */
+.admin-nav-badge {
+  display: grid;
+  place-items: center;
+  min-width: var(--admin-badge);
+  height: var(--admin-badge);
+  margin-left: auto;
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: var(--admin-badge-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.admin-title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--admin-title-size);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.admin-subtitle {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--admin-subtitle-size);
+}
+
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: var(--admin-search-width);
+  height: var(--admin-search-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-card-bg);
+  color: var(--signup-placeholder);
+}
+
+.admin-search:focus-within {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}
+
+.admin-search svg {
+  flex-shrink: 0;
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.admin-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--admin-row-meta-size);
+}
+
+/* Stat cards */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.admin-stat,
+.admin-panel {
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-card-radius);
+  background: var(--admin-card-bg);
+}
+
+.admin-stat {
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+}
+
+.admin-stat-label {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--admin-stat-label-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+.admin-stat-value {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-heading);
+  font-size: var(--admin-stat-value-size);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.2;
+}
+
+.admin-stat-value--red {
+  color: var(--color-brand);
+}
+
+/* White panel with a title row and a list */
+.admin-panel {
+  padding: var(--space-lg);
+}
+
+.admin-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--admin-card-border);
+}
+
+.admin-panel-title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--admin-panel-title-size);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.admin-panel-link {
+  color: var(--color-brand);
+  font-size: var(--admin-button-size);
+  text-decoration: none;
+}
+
+.admin-panel .signup-alert {
+  margin-top: var(--space-md);
+}
+
+.admin-muted {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--admin-row-meta-size);
+}
+
+.admin-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--admin-card-border);
+}
+
+.admin-row:last-child {
+  border-bottom: 0;
+}
+
+.admin-row-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--admin-row-avatar);
+  height: var(--admin-row-avatar);
+  border-radius: 50%;
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-row-name {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--admin-row-name-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-row-meta {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--admin-row-meta-size);
+}
+
+/* Small white outlined button (Review, Documents, Reinstate) */
+.admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--admin-button-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-card-bg);
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--admin-button-size);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-button:hover {
+  border-color: var(--color-heading);
+}
+
+/* "All caught up" */
+.admin-empty {
+  padding: var(--space-xl) 0;
+  text-align: center;
+}
+
+.admin-empty-icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--admin-empty-icon);
+  height: var(--admin-empty-icon);
+  border-radius: 50%;
+  background: var(--signup-green-faint);
+  color: var(--signup-green);
+}
+
+.admin-empty-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.admin-empty-title {
+  margin: var(--space-md) 0 0;
+  color: var(--color-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-empty .admin-muted {
+  margin-top: var(--space-xs);
+}
+
+/* ---------- Driver approvals: buttons, badges, pop-ups, toast ---------- */
+
+.admin-button--danger {
+  border-color: var(--admin-danger-border);
+  color: var(--signup-error);
+}
+
+.admin-button--danger:hover {
+  border-color: var(--signup-error);
+}
+
+.admin-button--approve {
+  border-color: var(--admin-approve);
+  background: var(--admin-approve);
+  color: var(--color-on-brand);
+}
+
+.admin-button--approve:hover {
+  border-color: var(--admin-approve-hover);
+  background: var(--admin-approve-hover);
+}
+
+.admin-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Row whose buttons drop under the name on narrow screens */
+.admin-row--wrap {
+  flex-wrap: wrap;
+}
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ALS (green) / BLS (grey) next to the name */
+.admin-level {
+  display: inline-block;
+  margin-left: var(--space-sm);
+  padding: 0 var(--space-sm);
+  border-radius: var(--admin-button-radius);
+  font-size: var(--admin-level-size);
+  font-weight: var(--font-weight-bold);
+  vertical-align: middle;
+}
+
+.admin-level--als {
+  background: var(--signup-green-faint);
+  color: var(--signup-green);
+}
+
+.admin-level--bls {
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+}
+
+/* Pop-ups (Reject / Ban confirm, Documents) */
+.admin-dialog {
+  width: min(var(--admin-dialog-width), calc(100vw - 2 * var(--space-md)));
+  padding: var(--space-lg);
+  border: 0;
+  border-radius: var(--admin-dialog-radius);
+  box-shadow: var(--admin-dialog-shadow);
+  color: var(--color-text);
+}
+
+.admin-dialog::backdrop {
+  background: var(--admin-dialog-backdrop);
+}
+
+.admin-dialog--wide {
+  width: min(var(--admin-dialog-wide-width), calc(100vw - 2 * var(--space-md)));
+}
+
+.admin-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: var(--admin-dialog-icon);
+  height: var(--admin-dialog-icon);
+  border-radius: var(--admin-dialog-icon-radius);
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.admin-dialog-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.admin-dialog-title {
+  margin: var(--space-md) 0 0;
+  color: var(--color-heading);
+  font-size: var(--admin-dialog-title-size);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.admin-dialog-text {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--admin-row-meta-size);
+}
+
+.admin-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.admin-dialog-button {
+  height: var(--admin-dialog-button-height);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-card-bg);
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--admin-button-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.admin-dialog-button--danger {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.admin-dialog-button--danger:hover {
+  background: var(--color-brand-hover);
+}
+
+.admin-dialog-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Documents pop-up */
+.admin-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.admin-dialog-top .admin-dialog-title {
+  margin: 0;
+}
+
+.admin-dialog-close {
+  display: grid;
+  place-items: center;
+  width: var(--admin-button-height);
+  height: var(--admin-button-height);
+  border: 0;
+  border-radius: var(--admin-button-radius);
+  background: none;
+  color: var(--color-text-soft);
+  cursor: pointer;
+}
+
+.admin-dialog-close:hover {
+  background: var(--admin-avatar-bg);
+}
+
+.admin-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+}
+
+.admin-details dt {
+  color: var(--color-text-soft);
+  font-size: var(--admin-level-size);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.admin-details dd {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+.admin-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-file-preview {
+  display: grid;
+  place-items: center;
+  height: var(--admin-file-height);
+  overflow: hidden;
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--driver-photo-bg);
+  color: var(--color-text-soft);
+}
+
+.admin-file-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-file-preview svg {
+  width: var(--admin-dialog-icon);
+  height: var(--admin-dialog-icon);
+}
+
+.admin-file-label {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--admin-level-size);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Success toast, bottom centre */
+.admin-toast {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-toast-bg);
+  color: var(--color-on-brand);
+  font-size: var(--admin-toast-size);
+  font-weight: var(--font-weight-semibold);
+  transform: translateX(-50%);
+}
+
+.admin-toast-tick {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+  color: var(--admin-toast-tick);
+}
+
+.admin-toast-close {
+  display: grid;
+  place-items: center;
+  width: var(--admin-badge);
+  height: var(--admin-badge);
+  border: 0;
+  background: none;
+  color: var(--admin-sidebar-muted);
+  cursor: pointer;
+}
+
+.admin-toast-close svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+/* ---------- Drivers + Callers: Active / Suspended / Banned badge ---------- */
+
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: var(--admin-status-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-status--active {
+  background: var(--signup-green-faint);
+  color: var(--signup-green);
+}
+
+.admin-status--banned {
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.admin-row-actions {
+  align-items: center;
+}
+
+/* ---------- Banned screens (Caller banned.png, Driver banned.png) ---------- */
+
+.banned-icon {
+  display: grid;
+  place-items: center;
+  width: var(--banned-icon);
+  height: var(--banned-icon);
+  border-radius: 50%;
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.banned-icon svg {
+  width: var(--banned-icon-glyph);
+  height: var(--banned-icon-glyph);
+}
+
+.banned-title {
+  margin: var(--space-lg) 0 0;
+  color: var(--color-heading);
+  font-size: var(--banned-title-size-mobile);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* "Think this is a mistake?" */
+.banned-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--signup-card-border);
+  border-radius: var(--banned-box-radius);
+  background: var(--signup-card-bg);
+}
+
+.banned-box-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--banned-box-tile);
+  height: var(--banned-box-tile);
+  border-radius: var(--banned-box-tile-radius);
+  background: var(--color-brand-tint-strong);
+  color: var(--color-brand);
+}
+
+.banned-box-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.banned-box-title {
+  margin: 0;
+  color: var(--color-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.banned-box-text {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--signup-subtitle-size);
+}
+
+.banned-logout {
+  display: block;
+  margin: var(--space-lg) auto 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-soft);
+  font-family: inherit;
+  font-size: var(--signup-subtitle-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .banned-title {
+    font-size: var(--banned-title-size);
+  }
+}
+
+/* ---------- Reject with reasons: admin pop-up ---------- */
+
+.reject-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.reject-label {
+  display: block;
+  margin: var(--space-md) 0 var(--space-sm);
+  padding: 0;
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.reject-reasons .reject-label {
+  margin-top: 0;
+}
+
+.reject-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  color: var(--color-text);
+  font-size: var(--admin-row-meta-size);
+  cursor: pointer;
+}
+
+.reject-reason input {
+  flex-shrink: 0;
+  width: var(--reject-check-size);
+  height: var(--reject-check-size);
+  margin: 2px 0 0;
+  accent-color: var(--color-brand);
+}
+
+.reject-note {
+  width: 100%;
+  min-height: var(--reject-note-height);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--admin-button-radius);
+  font-family: inherit;
+  font-size: var(--admin-row-meta-size);
+  resize: vertical;
+}
+
+.reject-note:focus {
+  border-color: var(--color-brand);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}
+
+.admin-dialog .signup-alert {
+  margin: var(--space-md) 0 0;
+}
+
+/* ---------- Driver "application needs changes" screen ---------- */
+
+.driver-result-icon--rejected {
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.rejected-box {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--signup-error-border);
+  border-radius: var(--banned-box-radius);
+  background: var(--signup-error-bg);
+}
+
+.rejected-box-title {
+  margin: 0 0 var(--space-sm);
+  color: var(--signup-error);
+  font-weight: var(--font-weight-bold);
+}
+
+.rejected-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-heading);
+  font-size: var(--signup-subtitle-size);
+}
+
+.rejected-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.rejected-list svg {
+  flex-shrink: 0;
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+  margin-top: 3px;
+  color: var(--signup-error);
+}
+
+.rejected-note {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-text-soft);
+  font-size: var(--signup-subtitle-size);
+  font-style: italic;
+}
+
+/* ---------- Driver details pop-up + clickable driver name ---------- */
+
+/* The driver's name on the Drivers page: looks like text, opens the details */
+.admin-name-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-name-button:hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+
+.admin-status--pending {
+  background: var(--admin-pending-bg);
+  color: var(--signup-amber);
+}
+
+.details-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 0;
+}
+
+.details-heading {
+  display: flex;
+  align-items: center;
+  margin: var(--space-lg) 0 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--admin-card-border);
+  color: var(--color-heading);
+  font-size: var(--details-heading-size);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.details-heading + .admin-details {
+  margin-top: var(--space-md);
+}
+
+.details-equipment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.details-equipment li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--admin-avatar-bg);
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+}
+
+.details-equipment svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+  color: var(--signup-green);
+}
+
+.details-heading + .admin-files {
   margin-top: var(--space-md);
 }

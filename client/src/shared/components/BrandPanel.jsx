@@ -12,9 +12,11 @@ import Logo from './Logo.jsx';
 // children: optional extra content under the text (e.g. the driver's "Keep these ready" box)
 // footer:   optional content at the bottom of the panel
 // top:      true puts the text right under the logo instead of in the middle
-export default function BrandPanel({ tagline, headline, text, features = [], children, footer, top = false }) {
+// dark:     true makes the panel black (admin login, driver banned) and the tagline a grey chip
+export default function BrandPanel({ tagline, headline, text, features = [], children, footer, top = false, dark = false }) {
+  const className = ['signup-brand', top && 'signup-brand--top', dark && 'signup-brand--dark'].filter(Boolean).join(' ');
   return (
-    <aside className={top ? 'signup-brand signup-brand--top' : 'signup-brand'}>
+    <aside className={className}>
       <RouteLines />
 
       <div className="signup-brand-logo">

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { CircleAlert, LoaderCircle, Lock } from 'lucide-react';
 import SignupField from '../components/SignupField.jsx';
 import { login } from '../services/api.js';
@@ -11,7 +12,10 @@ import { validateLoginPassword, validateLoginPhone } from './loginRules.js';
 //
 // role:      which login door to use: 'caller', 'driver' or 'admin'
 // onSuccess: what the page does with the new session (go to a page, show "logged in", ...)
-export default function LoginForm({ role, onSuccess }) {
+// passwordHint: small text right of the Password label (admin: "Reset via super admin")
+// dark:      true makes the Log in button black (admin login design)
+export default function LoginForm({ role, onSuccess, passwordHint = 'Forgot password?', dark = false }) {
+  const navigate = useNavigate();
   const [phone, setPhone] = useState(''); // digits only, e.g. "3001234567"
   const [password, setPassword] = useState('');
   const [submitted, setSubmitted] = useState(false); // pressed Log in at least once
@@ -43,6 +47,12 @@ export default function LoginForm({ role, onSuccess }) {
       onSuccess(session);
     } catch (err) {
       if (err.status === 401) setWrongLogin(true);
+      // Banned by an admin (right password): show the "account suspended" screen instead.
+      else if (err.code === 'banned') navigate(`/${role}/banned`);
+      // Driver application rejected: show why, so they can fix it and submit again.
+      else if (err.code === 'rejected') {
+        navigate('/driver/rejected', { state: { reasons: err.details.reasons, note: err.details.note } });
+      }
       // No status = never reached the server; 500+ = the server failed. Both are temporary: offer Try again.
       else if (!err.status || err.status >= 500) setNetworkError(true);
       else setServerError(err.message);
@@ -71,7 +81,7 @@ export default function LoginForm({ role, onSuccess }) {
       <SignupField
         label="Password"
         // Not clickable yet: password reset is built later.
-        labelAction={<span className="login-forgot">Forgot password?</span>}
+        labelAction={<span className={dark ? 'login-forgot login-forgot--muted' : 'login-forgot'}>{passwordHint}</span>}
         icon={Lock}
         password
         name="password"
@@ -108,7 +118,7 @@ export default function LoginForm({ role, onSuccess }) {
       {serverError && <p className="signup-alert" role="alert">{serverError}</p>}
 
       {/* Never greyed out: pressing it with mistakes shows what is missing. */}
-      <button type="submit" className="signup-button" disabled={busy} aria-busy={busy}>
+      <button type="submit" className={dark ? 'signup-button signup-button--dark' : 'signup-button'} disabled={busy} aria-busy={busy}>
         {busy ? <><LoaderCircle className="signup-spinner" aria-hidden="true" />Logging in…</> : 'Log in'}
       </button>
     </form>

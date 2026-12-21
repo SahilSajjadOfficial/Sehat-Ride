@@ -1,5 +1,6 @@
 import { Check, CircleAlert } from 'lucide-react';
-import { ambulanceLevel, EQUIPMENT } from './driverSignupRules.js';
+import { ambulanceLevel } from './driverSignupRules.js';
+import { EQUIPMENT } from '../../shared/equipment.js';
 
 const LEVEL_NAMES = {
   BLS: 'Basic Life Support (BLS)',

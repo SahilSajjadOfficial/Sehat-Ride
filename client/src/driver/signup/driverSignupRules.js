@@ -39,14 +39,7 @@ export function validateCity(city) {
 
 // ---------- Equipment → BLS / ALS ----------
 
-// key = the name stored later; label = what the driver sees.
-export const EQUIPMENT = [
-  { key: 'oxygen', label: 'Oxygen' },
-  { key: 'stretcher', label: 'Stretcher + first-aid kit' },
-  { key: 'defibrillator', label: 'Heart monitor / defibrillator' },
-  { key: 'iv_medicines', label: 'IV medicines' },
-  { key: 'paramedic', label: 'Trained paramedic on board' },
-];
+// The list of equipment itself lives in shared/equipment.js (the admin pages use it too).
 
 // A defibrillator AND a trained paramedic together make it Advanced Life Support.
 // Anything else (even nothing ticked) is Basic Life Support.

@@ -10,7 +10,15 @@ import DriverLoginPage from './driver/login/DriverLoginPage.jsx';
 import DriverSignupPage from './driver/signup/DriverSignupPage.jsx';
 import ApplicationSubmitted from './driver/signup/ApplicationSubmitted.jsx';
 import DriverApproved from './driver/signup/DriverApproved.jsx';
+import ApplicationRejected from './driver/signup/ApplicationRejected.jsx';
 import AdminLoginPage from './admin/login/AdminLoginPage.jsx';
+import AdminLayout from './admin/dashboard/AdminLayout.jsx';
+import OverviewPage from './admin/dashboard/OverviewPage.jsx';
+import DriverApprovalsPage from './admin/drivers/DriverApprovalsPage.jsx';
+import DriversPage from './admin/drivers/DriversPage.jsx';
+import CallersPage from './admin/callers/CallersPage.jsx';
+import CallerBannedPage from './caller/banned/CallerBannedPage.jsx';
+import DriverBannedPage from './driver/banned/DriverBannedPage.jsx';
 
 // Page routes: which component shows for which URL, and which role may open it.
 export default function App() {
@@ -22,6 +30,8 @@ export default function App() {
       {/* Caller */}
       <Route path="/caller/login" element={<CallerLoginPage />} />
       <Route path="/caller/signup" element={<SignupPage />} />
+      {/* Banned screens: open without a session (it is cleared when the ban is found). */}
+      <Route path="/caller/banned" element={<CallerBannedPage />} />
       <Route
         path="/caller/dashboard"
         element={
@@ -44,9 +54,25 @@ export default function App() {
       <Route path="/driver/signup" element={<DriverSignupPage />} />
       <Route path="/driver/application-submitted" element={<ApplicationSubmitted />} />
       <Route path="/driver/approved" element={<DriverApproved />} />
+      <Route path="/driver/rejected" element={<ApplicationRejected />} />
+      <Route path="/driver/banned" element={<DriverBannedPage />} />
 
       {/* Admin */}
       <Route path="/admin/login" element={<AdminLoginPage />} />
+      {/* Every other /admin page sits inside the sidebar layout; admins only. */}
+      <Route
+        path="/admin"
+        element={
+          <RequireRole allowedRoles={['admin']}>
+            <AdminLayout />
+          </RequireRole>
+        }
+      >
+        <Route index element={<OverviewPage />} />
+        <Route path="driver-approvals" element={<DriverApprovalsPage />} />
+        <Route path="drivers" element={<DriversPage />} />
+        <Route path="callers" element={<CallersPage />} />
+      </Route>
 
       {/* Unknown address → start page */}
       <Route path="*" element={<Navigate to="/" replace />} />
