@@ -238,3 +238,42 @@ export function banCaller(id) {
 export function reinstateCaller(id) {
   return request(`/callers/${id}/reinstate`, { method: 'PATCH' });
 }
+
+// ---------- Hospitals (server route: features/hospitals; admins only) ----------
+
+// Each hospital: { id, name, edTier (1–3), isActive, lat, lng, units: [{ id, name, isActive }] }
+export function listHospitals() {
+  return request('/hospitals');
+}
+
+// hospital = { name, edTier, lat, lng, unitIds } — unitIds = the units switched on.
+// Returns the saved hospital in the same shape as listHospitals().
+export function createHospital(hospital) {
+  return request('/hospitals', { method: 'POST', body: hospital });
+}
+
+export function updateHospital(id, hospital) {
+  return request(`/hospitals/${id}`, { method: 'PUT', body: hospital });
+}
+
+// A deactivated hospital is never suggested for emergencies. Nothing is deleted.
+export function deactivateHospital(id) {
+  return request(`/hospitals/${id}/deactivate`, { method: 'PATCH' });
+}
+
+export function reactivateHospital(id) {
+  return request(`/hospitals/${id}/reactivate`, { method: 'PATCH' });
+}
+
+// Each unit type: { id, name, hospitalCount }
+export function listUnitTypes() {
+  return request('/hospitals/units');
+}
+
+export function createUnitType(name) {
+  return request('/hospitals/units', { method: 'POST', body: { name } });
+}
+
+export function renameUnitType(id, name) {
+  return request(`/hospitals/units/${id}`, { method: 'PUT', body: { name } });
+}

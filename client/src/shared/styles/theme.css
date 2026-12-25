@@ -278,6 +278,13 @@
   /* Driver details pop-up */
   --details-heading-size: 15px;
   --admin-pending-bg: #fdf3e8;
+
+  /* Map (shared/components/MapView.jsx) */
+  --map-height: 240px;
+  --map-radius: 12px;
+  --map-pin-size: 28px;
+  --map-pin-dot: 10px;
+  --map-pin-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- Base ---------- */
@@ -3164,4 +3171,51 @@ a.button {
 
 .details-heading + .admin-files {
   margin-top: var(--space-md);
+}
+
+/* ---------- Map (shared/components/MapView.jsx) ---------- */
+
+.map-view {
+  height: var(--map-height);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--map-radius);
+  font-family: var(--font-family);
+}
+
+/* Leaflet puts the pin's top-left corner on the point; the pin itself moves up and left
+   so its tip sits exactly on the point. */
+.map-pin-anchor {
+  background: none;
+  border: none;
+}
+
+.map-pin {
+  position: absolute;
+  width: var(--map-pin-size);
+  height: var(--map-pin-size);
+  transform: translate(-50%, -100%);
+}
+
+/* The teardrop: a square with three round corners, turned so the sharp corner points down. */
+.map-pin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 50% 0;
+  background: var(--color-primary);
+  box-shadow: var(--map-pin-shadow);
+  transform: rotate(-45deg);
+}
+
+/* White dot in the middle of the pin. */
+.map-pin::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--map-pin-dot);
+  height: var(--map-pin-dot);
+  border-radius: 50%;
+  background: var(--color-primary-text);
+  transform: translate(-50%, -50%);
 }
