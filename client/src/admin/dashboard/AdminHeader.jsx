@@ -2,7 +2,10 @@ import { Search } from 'lucide-react';
 
 // Title + subtitle on the left, search box on the right. Used by every admin page.
 // searchLabel: the box's hint text (the Hospitals page searches names only).
-export default function AdminHeader({ title, subtitle, search, onSearch, searchLabel = 'Search name or phone' }) {
+// actions: optional buttons after the search box (e.g. "Add hospital").
+export default function AdminHeader({
+  title, subtitle, search, onSearch, searchLabel = 'Search name or phone', actions,
+}) {
   return (
     <header className="admin-header">
       <div>
@@ -19,6 +22,7 @@ export default function AdminHeader({ title, subtitle, search, onSearch, searchL
           onChange={(e) => onSearch(e.target.value)}
         />
       </label>
+      {actions}
     </header>
   );
 }

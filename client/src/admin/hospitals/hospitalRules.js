@@ -25,3 +25,48 @@ export function unitCounts(hospitals) {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+// ---------- Add / Edit hospital form ----------
+
+// The ED tier choices. Meaning agreed for Feature 4 (written up in docs/notes.md).
+export const TIER_LABELS = {
+  1: 'Tier 1 — full emergency',
+  2: 'Tier 2 — general emergency',
+  3: 'Tier 3 — stabilise only',
+};
+
+// The area a hospital must be inside. Same box as server/src/features/hospitals/routes.js.
+export const PESHAWAR_BOUNDS = { minLat: 33.8, maxLat: 34.2, minLng: 71.3, maxLng: 71.8 };
+
+// The lat/lng boxes hold text (so the admin can type freely). Returns { lat, lng } when both
+// are numbers, else null. The map pin follows this, so typing moves the pin.
+export function parsePosition({ lat, lng }) {
+  if (String(lat).trim() === '' || String(lng).trim() === '') return null;
+  const position = { lat: Number(lat), lng: Number(lng) };
+  return Number.isFinite(position.lat) && Number.isFinite(position.lng) ? position : null;
+}
+
+export function insidePeshawar({ lat, lng }) {
+  return lat >= PESHAWAR_BOUNDS.minLat && lat <= PESHAWAR_BOUNDS.maxLat
+    && lng >= PESHAWAR_BOUNDS.minLng && lng <= PESHAWAR_BOUNDS.maxLng;
+}
+
+// A point picked on the map → the text for the boxes. 5 decimals ≈ 1 metre, plenty for a hospital.
+export function positionToText({ lat, lng }) {
+  return { lat: lat.toFixed(5), lng: lng.toFixed(5) };
+}
+
+// Checks the form like the server does. form = { name, edTier ('' or '1'–'3'), lat, lng }.
+// Returns { name, edTier, location } with a message for each field that is wrong ({} = all good).
+export function validateHospital(form) {
+  const errors = {};
+  if (!form.name.trim()) errors.name = 'Enter the hospital name';
+  if (!TIER_LABELS[form.edTier]) errors.edTier = 'Choose an ED tier';
+
+  const bothEmpty = String(form.lat).trim() === '' && String(form.lng).trim() === '';
+  const position = parsePosition(form);
+  if (bothEmpty) errors.location = 'Click the map to set the location';
+  else if (!position) errors.location = 'Enter numbers for latitude and longitude';
+  else if (!insidePeshawar(position)) errors.location = 'Those coordinates are outside Peshawar';
+  return errors;
+}

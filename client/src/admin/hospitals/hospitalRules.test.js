@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { matchesFilters, unitCounts } from './hospitalRules.js';
+import {
+  matchesFilters, unitCounts, parsePosition, positionToText, validateHospital,
+} from './hospitalRules.js';
 
 const lrh = {
   name: 'Lady Reading Hospital',
@@ -49,5 +51,54 @@ describe('unitCounts', () => {
 
   it('is empty when there are no hospitals', () => {
     expect(unitCounts([])).toEqual([]);
+  });
+});
+
+describe('parsePosition', () => {
+  it('reads two numbers typed as text', () => {
+    expect(parsePosition({ lat: '34.01', lng: ' 71.57 ' })).toEqual({ lat: 34.01, lng: 71.57 });
+  });
+
+  it('is null while a box is empty or not a number', () => {
+    expect(parsePosition({ lat: '', lng: '71.57' })).toBeNull();
+    expect(parsePosition({ lat: '34.0a', lng: '71.57' })).toBeNull();
+  });
+});
+
+describe('positionToText', () => {
+  it('rounds a map click to 5 decimals', () => {
+    expect(positionToText({ lat: 34.0123456789, lng: 71.5 })).toEqual({ lat: '34.01235', lng: '71.50000' });
+  });
+});
+
+describe('validateHospital', () => {
+  const good = { name: 'Lady Reading Hospital', edTier: '1', lat: '34.0089', lng: '71.5785' };
+
+  it('accepts a complete form', () => {
+    expect(validateHospital(good)).toEqual({});
+  });
+
+  it('needs a name and a tier (same messages as the design)', () => {
+    expect(validateHospital({ ...good, name: '   ', edTier: '' })).toEqual({
+      name: 'Enter the hospital name',
+      edTier: 'Choose an ED tier',
+    });
+  });
+
+  it('asks for a pin when no location is set', () => {
+    expect(validateHospital({ ...good, lat: '', lng: '' }).location).toBe('Click the map to set the location');
+  });
+
+  it('rejects text that is not a number', () => {
+    expect(validateHospital({ ...good, lat: 'abc' }).location).toBe('Enter numbers for latitude and longitude');
+  });
+
+  it('rejects a point outside Peshawar (Lahore)', () => {
+    expect(validateHospital({ ...good, lat: '31.52', lng: '74.36' }).location)
+      .toBe('Those coordinates are outside Peshawar');
+  });
+
+  it('accepts the edges of the Peshawar box', () => {
+    expect(validateHospital({ ...good, lat: '33.8', lng: '71.8' })).toEqual({});
   });
 });

@@ -28,6 +28,18 @@ function KeepPinInView({ position }) {
   return null;
 }
 
+// Leaflet measures its box once, when it starts. Inside a pop-up that box can still be 0×0
+// (not shown yet), which leaves grey tiles. So: measure again whenever the box changes size.
+function FitToBox() {
+  const map = useMap();
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+  return null;
+}
+
 // A map with an optional pin.
 // position = { lat, lng } or null (no pin yet).
 // onPick = optional. When given, clicking the map or dragging the pin calls onPick({ lat, lng }).
@@ -42,6 +54,7 @@ export default function MapView({ position, onPick, label = 'Map' }) {
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
+      <FitToBox />
       {onPick && <ClickToPick onPick={onPick} />}
       {position && (
         <>

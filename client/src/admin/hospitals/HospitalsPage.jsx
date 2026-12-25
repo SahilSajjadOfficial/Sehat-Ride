@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CircleAlert, Hospital } from 'lucide-react';
+import { CircleAlert, Hospital, Plus } from 'lucide-react';
 import { deactivateHospital, listHospitals, reactivateHospital } from '../../shared/services/api.js';
 import AdminHeader from '../dashboard/AdminHeader.jsx';
 import ConfirmDialog from '../dashboard/ConfirmDialog.jsx';
 import Toast from '../dashboard/Toast.jsx';
 import { matchesFilters } from './hospitalRules.js';
 import UnitFilter from './UnitFilter.jsx';
+import HospitalFormDialog from './HospitalFormDialog.jsx';
 
 const STATUS_CHIPS = [
   { value: 'all', label: 'All' },
@@ -23,6 +24,7 @@ export default function HospitalsPage() {
   const [filters, setFilters] = useState({ search: '', status: 'all', unit: '' });
   const [busyId, setBusyId] = useState(null);
   const [deactivating, setDeactivating] = useState(null); // hospital in the confirm pop-up
+  const [form, setForm] = useState({ open: false, hospital: null }); // Add / Edit pop-up (null = add)
   const [toast, setToast] = useState('');
   const closeToast = useCallback(() => setToast(''), []);
 
@@ -57,6 +59,21 @@ export default function HospitalsPage() {
     }
   }
 
+  const openForm = (hospital = null) => setForm({ open: true, hospital });
+  const closeForm = () => setForm({ open: false, hospital: null });
+
+  async function handleSaved(saved) {
+    closeForm();
+    setToast(`${saved.name} saved`);
+    await reload();
+  }
+
+  const addButton = (
+    <button type="button" className="hospital-add-button" onClick={() => openForm()}>
+      <Plus aria-hidden="true" /> Add hospital
+    </button>
+  );
+
   const shown = (hospitals ?? []).filter((h) => matchesFilters(h, filters));
 
   return (
@@ -67,6 +84,7 @@ export default function HospitalsPage() {
         search={filters.search}
         onSearch={(text) => setFilter('search', text)}
         searchLabel="Search name"
+        actions={addButton}
       />
 
       <div className="hospital-filters" role="group" aria-label="Filter hospitals">
@@ -112,6 +130,7 @@ export default function HospitalsPage() {
           <span className="hospital-state-icon" aria-hidden="true"><Hospital /></span>
           <p className="admin-empty-title">No hospitals yet</p>
           <p className="admin-muted">Add the first one to start routing patients.</p>
+          {addButton}
         </div>
       )}
 
@@ -147,6 +166,7 @@ export default function HospitalsPage() {
                 <span className={hospital.isActive ? 'admin-status admin-status--active' : 'admin-status admin-status--inactive'}>
                   {hospital.isActive ? 'Active' : 'Inactive'}
                 </span>
+                <button type="button" className="admin-button" onClick={() => openForm(hospital)}>Edit</button>
                 {hospital.isActive ? (
                   <button
                     type="button"
@@ -182,6 +202,7 @@ export default function HospitalsPage() {
         onConfirm={() => act(deactivating, deactivateHospital, `${deactivating.name} deactivated`)}
         onCancel={() => setDeactivating(null)}
       />
+      <HospitalFormDialog open={form.open} hospital={form.hospital} onSaved={handleSaved} onCancel={closeForm} />
       <Toast message={toast} onClose={closeToast} />
     </>
   );
