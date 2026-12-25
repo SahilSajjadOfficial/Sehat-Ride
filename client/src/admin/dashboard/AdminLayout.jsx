@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router';
-import { LayoutGrid, LogOut, SquareCheck, SteeringWheel, Users } from 'lucide-react';
+import { Landmark, LayoutGrid, LogOut, SquareCheck, SteeringWheel, Users } from 'lucide-react';
 import Logo from '../../shared/components/Logo.jsx';
 import { getCallerCounts, getDriverCounts, getSession, logout } from '../../shared/services/api.js';
 
-// The four sections in the dark sidebar. Design: docs/ui/screens/Admin dashboard (interactive).png
+// The sections in the dark sidebar. Design: docs/ui/screens/Admin dashboard (interactive).png
 const SECTIONS = [
   { to: '/admin', label: 'Overview', icon: LayoutGrid, end: true },
   { to: '/admin/driver-approvals', label: 'Driver approvals', icon: SquareCheck },
   { to: '/admin/drivers', label: 'Drivers', icon: SteeringWheel },
   { to: '/admin/callers', label: 'Callers', icon: Users },
+  { to: '/admin/hospitals', label: 'Hospitals', icon: Landmark }, // building icon from Admin hospitals.png
 ];
 
 // Frame around every admin page: sidebar on the left, the current page on the right (<Outlet />).

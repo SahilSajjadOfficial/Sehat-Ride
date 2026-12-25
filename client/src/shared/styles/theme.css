@@ -285,6 +285,25 @@
   --map-pin-size: 28px;
   --map-pin-dot: 10px;
   --map-pin-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  /* Hospitals page (docs/ui/screens/Admin hospitals.png) */
+  --hospital-chip-height: 36px;
+  --hospital-chip-size: 15px;
+  --hospital-tier-size: 12px;
+  --hospital-unit-size: 13px;
+  --hospital-name-size: 18px;
+  --hospital-card-padding: 18px 20px;
+  --hospital-skeleton-bg: #ececee;
+  --hospital-skeleton-height: 12px;
+
+  /* Unit filter drop-down */
+  --unit-menu-width: 260px;
+  --unit-menu-max-height: 340px;
+  --unit-menu-radius: 14px;
+  --unit-menu-shadow: 0 16px 40px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --unit-menu-item-height: 40px;
+  --unit-menu-heading-size: 11px;
+  --unit-menu-count-size: 22px;
 }
 
 /* ---------- Base ---------- */
@@ -3218,4 +3237,335 @@ a.button {
   border-radius: 50%;
   background: var(--color-primary-text);
   transform: translate(-50%, -50%);
+}
+
+/* Text only screen readers hear (e.g. "switched off" after a struck-through unit). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Hospitals page (admin/hospitals) ---------- */
+
+/* All / Active / Inactive chips + unit filter */
+.hospital-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.hospital-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: var(--hospital-chip-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--radius-pill);
+  background: var(--admin-card-bg);
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--hospital-chip-size);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.hospital-chip[aria-pressed='true'],
+.hospital-chip.is-on {
+  border-color: var(--color-heading);
+  background: var(--color-heading);
+  color: var(--color-on-brand);
+}
+
+.hospital-chip:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.hospital-chip svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+/* ----- Unit filter drop-down (admin/hospitals/UnitFilter.jsx) ----- */
+
+.unit-filter {
+  position: relative;
+}
+
+.unit-filter-chevron {
+  transition: transform 0.15s ease;
+}
+
+.hospital-chip[aria-expanded='true'] .unit-filter-chevron {
+  transform: rotate(180deg);
+}
+
+/* The floating card under the chip */
+.unit-filter-menu {
+  position: absolute;
+  top: calc(100% + var(--space-sm));
+  left: 0;
+  z-index: 20;
+  min-width: var(--unit-menu-width);
+  max-height: var(--unit-menu-max-height);
+  overflow-y: auto;
+  padding: var(--space-sm);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--unit-menu-radius);
+  background: var(--admin-card-bg);
+  box-shadow: var(--unit-menu-shadow);
+  animation: unit-menu-in 0.14s ease-out;
+}
+
+@keyframes unit-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* People who turn off animations in their system settings get none. */
+@media (prefers-reduced-motion: reduce) {
+  .unit-filter-menu,
+  .unit-filter-chevron {
+    animation: none;
+    transition: none;
+  }
+}
+
+.unit-filter-heading {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm) var(--space-sm);
+  color: var(--color-text-soft);
+  font-size: var(--unit-menu-heading-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--admin-label-spacing);
+  text-transform: uppercase;
+}
+
+/* One choice: tick | name | count */
+.unit-filter-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--unit-menu-item-height);
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--admin-button-radius);
+  background: none;
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--hospital-chip-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.unit-filter-item:hover,
+.unit-filter-item:focus-visible {
+  outline: none;
+  background: var(--admin-page-bg);
+}
+
+.unit-filter-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+
+/* The chosen one: red tick, bold name, red count pill */
+.unit-filter-item[aria-checked='true'] {
+  background: var(--color-brand-tint);
+  font-weight: var(--font-weight-bold);
+}
+
+.unit-filter-check {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--signup-check-size);
+  color: var(--color-brand);
+}
+
+.unit-filter-check svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+.unit-filter-name {
+  flex: 1;
+}
+
+.unit-filter-count {
+  min-width: var(--unit-menu-count-size);
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+  font-size: var(--hospital-unit-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--unit-menu-count-size);
+  text-align: center;
+}
+
+.unit-filter-item[aria-checked='true'] .unit-filter-count {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* The first item ("Any unit") is set apart from the unit list by a thin line. */
+.unit-filter-heading + .unit-filter-item {
+  margin-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-button-radius) var(--admin-button-radius) 0 0;
+}
+
+.hospital-filters-divider {
+  width: 1px;
+  height: var(--hospital-chip-height);
+  margin: 0 var(--space-xs);
+  background: var(--admin-card-border);
+}
+
+/* One white card per hospital */
+.hospital-list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--hospital-card-padding);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-card-radius);
+  background: var(--admin-card-bg);
+}
+
+.hospital-card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hospital-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--hospital-name-size);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Tier badge: 1 red, 2 amber, 3 grey */
+.hospital-tier {
+  padding: 0 var(--space-sm);
+  border-radius: var(--admin-button-radius);
+  font-size: var(--hospital-tier-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.hospital-tier--1 {
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.hospital-tier--2 {
+  background: var(--admin-pending-bg);
+  color: var(--signup-amber);
+}
+
+.hospital-tier--3 {
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+}
+
+/* Unit chips under the name; a switched-off unit is struck through */
+.hospital-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-unit {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--admin-avatar-bg);
+  color: var(--color-heading);
+  font-size: var(--hospital-unit-size);
+}
+
+.hospital-unit--off {
+  color: var(--admin-avatar-text);
+  text-decoration: line-through;
+}
+
+.admin-status--inactive {
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+}
+
+/* Empty / no results / load error box */
+.hospital-state {
+  padding: var(--space-xl) var(--space-md);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-card-radius);
+  background: var(--admin-card-bg);
+  text-align: center;
+}
+
+.hospital-state .admin-button {
+  margin-top: var(--space-md);
+}
+
+.hospital-state-icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--admin-empty-icon);
+  height: var(--admin-empty-icon);
+  border-radius: 50%;
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.hospital-state-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+/* Loading: grey bars where the rows will be */
+.hospital-skeleton {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.hospital-skeleton-line {
+  width: 40%;
+  height: var(--hospital-skeleton-height);
+  border-radius: var(--radius-pill);
+  background: var(--hospital-skeleton-bg);
+}
+
+.hospital-skeleton-line--short {
+  width: 25%;
 }
