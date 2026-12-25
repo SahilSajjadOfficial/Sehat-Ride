@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CircleAlert, Hospital, Plus } from 'lucide-react';
+import { CircleAlert, Hospital, Plus, Settings } from 'lucide-react';
 import { deactivateHospital, listHospitals, reactivateHospital } from '../../shared/services/api.js';
 import AdminHeader from '../dashboard/AdminHeader.jsx';
 import ConfirmDialog from '../dashboard/ConfirmDialog.jsx';
@@ -7,6 +7,8 @@ import Toast from '../dashboard/Toast.jsx';
 import { matchesFilters } from './hospitalRules.js';
 import UnitFilter from './UnitFilter.jsx';
 import HospitalFormDialog from './HospitalFormDialog.jsx';
+import HospitalDetailsDialog from './HospitalDetailsDialog.jsx';
+import UnitTypesDialog from './UnitTypesDialog.jsx';
 
 const STATUS_CHIPS = [
   { value: 'all', label: 'All' },
@@ -25,6 +27,8 @@ export default function HospitalsPage() {
   const [busyId, setBusyId] = useState(null);
   const [deactivating, setDeactivating] = useState(null); // hospital in the confirm pop-up
   const [form, setForm] = useState({ open: false, hospital: null }); // Add / Edit pop-up (null = add)
+  const [details, setDetails] = useState(null); // hospital whose details pop-up is open
+  const [unitTypesOpen, setUnitTypesOpen] = useState(false);
   const [toast, setToast] = useState('');
   const closeToast = useCallback(() => setToast(''), []);
 
@@ -68,10 +72,27 @@ export default function HospitalsPage() {
     await reload();
   }
 
+  // Buttons in the details pop-up: close it first, then open the next step.
+  const editFromDetails = () => { openForm(details); setDetails(null); };
+  const deactivateFromDetails = () => { setDeactivating(details); setDetails(null); };
+  const reactivateFromDetails = () => {
+    act(details, reactivateHospital, `${details.name} reactivated`);
+    setDetails(null);
+  };
+
   const addButton = (
     <button type="button" className="hospital-add-button" onClick={() => openForm()}>
       <Plus aria-hidden="true" /> Add hospital
     </button>
+  );
+
+  const headerButtons = (
+    <>
+      <button type="button" className="hospital-header-button" onClick={() => setUnitTypesOpen(true)}>
+        <Settings aria-hidden="true" /> Manage unit types
+      </button>
+      {addButton}
+    </>
   );
 
   const shown = (hospitals ?? []).filter((h) => matchesFilters(h, filters));
@@ -84,7 +105,7 @@ export default function HospitalsPage() {
         search={filters.search}
         onSearch={(text) => setFilter('search', text)}
         searchLabel="Search name"
-        actions={addButton}
+        actions={headerButtons}
       />
 
       <div className="hospital-filters" role="group" aria-label="Filter hospitals">
@@ -147,7 +168,9 @@ export default function HospitalsPage() {
             <li key={hospital.id} className="hospital-card">
               <div className="hospital-card-text">
                 <p className="hospital-name">
-                  {hospital.name}
+                  <button type="button" className="admin-name-button" onClick={() => setDetails(hospital)}>
+                    {hospital.name}
+                  </button>
                   <span className={`hospital-tier hospital-tier--${hospital.edTier}`}>Tier {hospital.edTier}</span>
                 </p>
                 {hospital.units.length > 0 && (
@@ -202,6 +225,14 @@ export default function HospitalsPage() {
         onConfirm={() => act(deactivating, deactivateHospital, `${deactivating.name} deactivated`)}
         onCancel={() => setDeactivating(null)}
       />
+      <HospitalDetailsDialog
+        hospital={details}
+        onClose={() => setDetails(null)}
+        onEdit={editFromDetails}
+        onDeactivate={deactivateFromDetails}
+        onReactivate={reactivateFromDetails}
+      />
+      <UnitTypesDialog open={unitTypesOpen} onChanged={reload} onClose={() => setUnitTypesOpen(false)} />
       <HospitalFormDialog open={form.open} hospital={form.hospital} onSaved={handleSaved} onCancel={closeForm} />
       <Toast message={toast} onClose={closeToast} />
     </>

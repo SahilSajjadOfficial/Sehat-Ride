@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  matchesFilters, unitCounts, parsePosition, positionToText, validateHospital,
+  matchesFilters, unitCounts, parsePosition, positionToText, validateHospital, splitCoordinatePair,
 } from './hospitalRules.js';
 
 const lrh = {
@@ -62,6 +62,22 @@ describe('parsePosition', () => {
   it('is null while a box is empty or not a number', () => {
     expect(parsePosition({ lat: '', lng: '71.57' })).toBeNull();
     expect(parsePosition({ lat: '34.0a', lng: '71.57' })).toBeNull();
+  });
+});
+
+describe('splitCoordinatePair', () => {
+  it('splits a pair copied from Google Maps', () => {
+    expect(splitCoordinatePair('34.00888, 71.57850')).toEqual({ lat: '34.00888', lng: '71.57850' });
+  });
+
+  it('accepts a space instead of a comma, and spaces around', () => {
+    expect(splitCoordinatePair('  34.0089 71.5785 ')).toEqual({ lat: '34.0089', lng: '71.5785' });
+  });
+
+  it('is null for a single number or other text', () => {
+    expect(splitCoordinatePair('34.0089')).toBeNull();
+    expect(splitCoordinatePair('Lady Reading Hospital')).toBeNull();
+    expect(splitCoordinatePair('34.0089, 71.5785, 5')).toBeNull();
   });
 });
 

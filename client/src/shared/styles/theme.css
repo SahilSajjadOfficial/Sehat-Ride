@@ -3698,7 +3698,13 @@ a.button {
 /* Map box; red border when the location is missing or outside Peshawar */
 .hospital-map {
   position: relative;
-  margin-bottom: var(--space-md);
+}
+
+/* One grey line under the map saying how to set the location */
+.hospital-map-help {
+  margin: var(--space-xs) 0 var(--space-md);
+  color: var(--color-text-soft);
+  font-size: var(--hospital-error-size);
 }
 
 .hospital-map--error .map-view {
@@ -4115,5 +4121,134 @@ a.button {
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) {
   .admin-sidebar {
     transition: none;
+  }
+}
+
+/* ---------- Hospital details + Manage unit types (Hospitals — all states.png, 07 + 08) ---------- */
+
+/* White "Manage unit types" button next to the red "Add hospital" */
+.hospital-header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: var(--admin-search-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-card-bg);
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--admin-button-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.hospital-header-button:hover {
+  border-color: var(--color-heading);
+}
+
+.hospital-header-button svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+/* The hospital name opens its details: underline on hover so it looks clickable */
+.hospital-name .admin-name-button:hover {
+  text-decoration: underline;
+}
+
+.hospital-details-map {
+  margin-top: var(--space-md);
+}
+
+/* Units in the details: name on the left, On (green) / Off (grey) on the right */
+.hospital-unit-states {
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-unit-states li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--admin-card-border);
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+}
+
+.hospital-unit-on {
+  color: var(--signup-green);
+  font-weight: var(--font-weight-bold);
+}
+
+.hospital-unit-state-off {
+  color: var(--admin-avatar-text);
+}
+
+/* Red-outlined Deactivate in the details pop-up */
+.hospital-details-deactivate {
+  border-color: var(--admin-danger-border);
+  color: var(--signup-error);
+}
+
+.hospital-details-deactivate:hover {
+  border-color: var(--signup-error);
+}
+
+/* Manage unit types: one row per unit (name, "3 hospitals", Rename) */
+.unit-types {
+  margin: var(--space-md) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--admin-card-border);
+}
+
+.unit-type-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.unit-type-count {
+  color: var(--color-text-soft);
+  font-size: var(--hospital-unit-size);
+}
+
+.unit-type--editing {
+  display: block;
+}
+
+/* Red "Add" button */
+.unit-name-add {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.unit-name-add:hover {
+  border-color: var(--color-brand-hover);
+  background: var(--color-brand-hover);
+}
+
+.unit-name-form .hospital-input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .hospital-header-button {
+    width: 100%;
   }
 }

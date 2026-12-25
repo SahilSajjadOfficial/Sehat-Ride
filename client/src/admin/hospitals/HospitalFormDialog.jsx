@@ -4,7 +4,9 @@ import MapView from '../../shared/components/MapView.jsx';
 import {
   createHospital, createUnitType, listUnitTypes, updateHospital,
 } from '../../shared/services/api.js';
-import { TIER_LABELS, parsePosition, positionToText, validateHospital } from './hospitalRules.js';
+import {
+  TIER_LABELS, parsePosition, positionToText, splitCoordinatePair, validateHospital,
+} from './hospitalRules.js';
 
 // "Add hospital" / "Edit hospital" pop-up.
 // Design: docs/ui/screens/Hospitals — all states.png (section 05 = form, 06 = its error states).
@@ -50,6 +52,7 @@ function startingForm(hospital) {
 }
 
 function HospitalForm({ hospital, busy, setBusy, onSaved, onCancel }) {
+  const formRef = useRef(null);
   const [form, setForm] = useState(() => startingForm(hospital));
   const [triedToSave, setTriedToSave] = useState(false); // show field errors only after the first Save
   const [serverError, setServerError] = useState('');
@@ -77,6 +80,26 @@ function HospitalForm({ hospital, busy, setBusy, onSaved, onCancel }) {
     setForm((old) => ({ ...old, [field]: value }));
   };
 
+  // Lat/lng box: a pair PASTED from Google Maps ("34.00888, 71.57850") fills both boxes.
+  // Only on paste, so typing by hand is never split halfway through a number.
+  const pasteCoordinates = (event) => {
+    const pair = splitCoordinatePair(event.clipboardData.getData('text'));
+    if (!pair) return; // not a pair: paste normally
+    event.preventDefault();
+    setServerError('');
+    setForm((old) => ({ ...old, ...pair }));
+  };
+
+  // After a failed Save: scroll the pop-up to the first problem (the server's message at the top,
+  // or the first red field) and put the cursor in that field. Without this the message could be
+  // out of sight, above the Save button, and it would look as if nothing happened.
+  // requestAnimationFrame waits until React has drawn the messages.
+  const showFirstProblem = () => requestAnimationFrame(() => {
+    const problem = formRef.current?.querySelector('[role="alert"], [aria-invalid="true"]');
+    problem?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    formRef.current?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
+  });
+
   const pick = (point) => {
     setServerError('');
     setForm((old) => ({ ...old, ...positionToText(point) }));
@@ -96,7 +119,10 @@ function HospitalForm({ hospital, busy, setBusy, onSaved, onCancel }) {
   async function handleSubmit(event) {
     event.preventDefault();
     setTriedToSave(true);
-    if (Object.keys(validateHospital(form)).length > 0) return;
+    if (Object.keys(validateHospital(form)).length > 0) {
+      showFirstProblem();
+      return;
+    }
 
     const body = {
       name: form.name.trim(),
@@ -111,13 +137,14 @@ function HospitalForm({ hospital, busy, setBusy, onSaved, onCancel }) {
       onSaved(saved);
     } catch (err) {
       setServerError(err.message); // e.g. "A hospital with this name already exists"
+      showFirstProblem();
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <form className="hospital-form" onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} className="hospital-form" onSubmit={handleSubmit} noValidate>
       <h2 id="hospital-form-title" className="admin-dialog-title hospital-form-title">
         {hospital ? 'Edit hospital' : 'Add hospital'}
       </h2>
@@ -154,6 +181,9 @@ function HospitalForm({ hospital, busy, setBusy, onSaved, onCancel }) {
         <MapView position={position} onPick={pick} label="Hospital location: click to drop the pin, drag to move it" />
         {!position && <span className="hospital-map-hint" aria-hidden="true">Click the map to drop a pin</span>}
       </div>
+      <p className="hospital-map-help">
+        Click the map or drag the red pin, or paste coordinates from Google Maps into either box.
+      </p>
 
       <div className="hospital-form-row">
         <FormField label="Latitude" error={errors.location ? ' ' : ''}>
@@ -163,7 +193,9 @@ function HospitalForm({ hospital, busy, setBusy, onSaved, onCancel }) {
               className="hospital-input"
               inputMode="decimal"
               value={form.lat}
+              placeholder="e.g. 34.00888"
               onChange={(e) => change('lat', e.target.value)}
+              onPaste={pasteCoordinates}
             />
           )}
         </FormField>
@@ -174,7 +206,9 @@ function HospitalForm({ hospital, busy, setBusy, onSaved, onCancel }) {
               className="hospital-input"
               inputMode="decimal"
               value={form.lng}
+              placeholder="e.g. 71.57850"
               onChange={(e) => change('lng', e.target.value)}
+              onPaste={pasteCoordinates}
             />
           )}
         </FormField>

@@ -46,6 +46,14 @@ export function parsePosition({ lat, lng }) {
   return Number.isFinite(position.lat) && Number.isFinite(position.lng) ? position : null;
 }
 
+// Google Maps copies a place as ONE piece of text: "34.00888, 71.57850" (latitude first).
+// If the admin pastes that into either box, this splits it so both boxes are filled.
+// Returns { lat, lng } as text, or null if the text is not a pair of numbers.
+export function splitCoordinatePair(text) {
+  const match = text.trim().match(/^(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)$/);
+  return match ? { lat: match[1], lng: match[2] } : null;
+}
+
 export function insidePeshawar({ lat, lng }) {
   return lat >= PESHAWAR_BOUNDS.minLat && lat <= PESHAWAR_BOUNDS.maxLat
     && lng >= PESHAWAR_BOUNDS.minLng && lng <= PESHAWAR_BOUNDS.maxLng;
