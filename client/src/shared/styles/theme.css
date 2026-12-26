@@ -278,6 +278,53 @@
   /* Driver details pop-up */
   --details-heading-size: 15px;
   --admin-pending-bg: #fdf3e8;
+
+  /* Map (shared/components/MapView.jsx) */
+  --map-height: 240px;
+  --map-radius: 12px;
+  --map-pin-size: 28px;
+  --map-pin-dot: 10px;
+  --map-pin-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+  /* Hospitals page (docs/ui/screens/Admin hospitals.png) */
+  --hospital-chip-height: 36px;
+  --hospital-chip-size: 15px;
+  --hospital-tier-size: 12px;
+  --hospital-unit-size: 13px;
+  --hospital-name-size: 18px;
+  --hospital-card-padding: 18px 20px;
+  --hospital-skeleton-bg: #ececee;
+  --hospital-skeleton-height: 12px;
+
+  /* Unit filter drop-down */
+  --unit-menu-width: 260px;
+  --unit-menu-max-height: 340px;
+  --unit-menu-radius: 14px;
+  --unit-menu-shadow: 0 16px 40px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --unit-menu-item-height: 40px;
+  --unit-menu-heading-size: 11px;
+  --unit-menu-count-size: 22px;
+
+  /* Add / Edit hospital pop-up (Hospitals — all states.png, section 05) */
+  --hospital-input-height: 46px;
+  --hospital-label-size: 14px;
+  --hospital-error-size: 13px;
+  --switch-width: 40px;
+  --switch-height: 22px;
+  --switch-knob: 16px;
+  --switch-off: #d4d4d8;
+  --switch-knob-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --map-hint-bg: rgba(255, 255, 255, 0.92);
+
+  /* Admin on phones (no PNG: the sidebar slides in over the page) */
+  --admin-main-padding-phone: 20px 16px;
+  --admin-title-size-phone: 26px;
+
+  /* Collapsible sidebar (desktop rail) */
+  --admin-sidebar-rail: 80px;
+  --admin-toggle-size: 36px;
+  --admin-badge-small: 18px;
+  --admin-badge-small-size: 11px;
 }
 
 /* ---------- Base ---------- */
@@ -3164,4 +3211,1044 @@ a.button {
 
 .details-heading + .admin-files {
   margin-top: var(--space-md);
+}
+
+/* ---------- Map (shared/components/MapView.jsx) ---------- */
+
+.map-view {
+  isolation: isolate; /* keeps Leaflet's layers (z-index 400+) from covering the admin top bar */
+  height: var(--map-height);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--map-radius);
+  font-family: var(--font-family);
+}
+
+/* Leaflet puts the pin's top-left corner on the point; the pin itself moves up and left
+   so its tip sits exactly on the point. */
+.map-pin-anchor {
+  background: none;
+  border: none;
+}
+
+.map-pin {
+  position: absolute;
+  width: var(--map-pin-size);
+  height: var(--map-pin-size);
+  transform: translate(-50%, -100%);
+}
+
+/* The teardrop: a square with three round corners, turned so the sharp corner points down. */
+.map-pin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 50% 0;
+  background: var(--color-primary);
+  box-shadow: var(--map-pin-shadow);
+  transform: rotate(-45deg);
+}
+
+/* White dot in the middle of the pin. */
+.map-pin::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--map-pin-dot);
+  height: var(--map-pin-dot);
+  border-radius: 50%;
+  background: var(--color-primary-text);
+  transform: translate(-50%, -50%);
+}
+
+/* Text only screen readers hear (e.g. "switched off" after a struck-through unit). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Hospitals page (admin/hospitals) ---------- */
+
+/* All / Active / Inactive chips + unit filter */
+.hospital-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.hospital-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: var(--hospital-chip-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--radius-pill);
+  background: var(--admin-card-bg);
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--hospital-chip-size);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.hospital-chip[aria-pressed='true'],
+.hospital-chip.is-on {
+  border-color: var(--color-heading);
+  background: var(--color-heading);
+  color: var(--color-on-brand);
+}
+
+.hospital-chip:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.hospital-chip svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+/* ----- Unit filter drop-down (admin/hospitals/UnitFilter.jsx) ----- */
+
+.unit-filter {
+  position: relative;
+}
+
+.unit-filter-chevron {
+  transition: transform 0.15s ease;
+}
+
+.hospital-chip[aria-expanded='true'] .unit-filter-chevron {
+  transform: rotate(180deg);
+}
+
+/* The floating card under the chip */
+.unit-filter-menu {
+  position: absolute;
+  top: calc(100% + var(--space-sm));
+  left: 0;
+  z-index: 20;
+  min-width: var(--unit-menu-width);
+  max-height: var(--unit-menu-max-height);
+  overflow-y: auto;
+  padding: var(--space-sm);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--unit-menu-radius);
+  background: var(--admin-card-bg);
+  box-shadow: var(--unit-menu-shadow);
+  animation: unit-menu-in 0.14s ease-out;
+}
+
+@keyframes unit-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* People who turn off animations in their system settings get none. */
+@media (prefers-reduced-motion: reduce) {
+  .unit-filter-menu,
+  .unit-filter-chevron {
+    animation: none;
+    transition: none;
+  }
+}
+
+.unit-filter-heading {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm) var(--space-sm);
+  color: var(--color-text-soft);
+  font-size: var(--unit-menu-heading-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--admin-label-spacing);
+  text-transform: uppercase;
+}
+
+/* One choice: tick | name | count */
+.unit-filter-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--unit-menu-item-height);
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--admin-button-radius);
+  background: none;
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--hospital-chip-size);
+  text-align: left;
+  cursor: pointer;
+}
+
+.unit-filter-item:hover,
+.unit-filter-item:focus-visible {
+  outline: none;
+  background: var(--admin-page-bg);
+}
+
+.unit-filter-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+
+/* The chosen one: red tick, bold name, red count pill */
+.unit-filter-item[aria-checked='true'] {
+  background: var(--color-brand-tint);
+  font-weight: var(--font-weight-bold);
+}
+
+.unit-filter-check {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--signup-check-size);
+  color: var(--color-brand);
+}
+
+.unit-filter-check svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+.unit-filter-name {
+  flex: 1;
+}
+
+.unit-filter-count {
+  min-width: var(--unit-menu-count-size);
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+  font-size: var(--hospital-unit-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--unit-menu-count-size);
+  text-align: center;
+}
+
+.unit-filter-item[aria-checked='true'] .unit-filter-count {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* The first item ("Any unit") is set apart from the unit list by a thin line. */
+.unit-filter-heading + .unit-filter-item {
+  margin-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-button-radius) var(--admin-button-radius) 0 0;
+}
+
+.hospital-filters-divider {
+  width: 1px;
+  height: var(--hospital-chip-height);
+  margin: 0 var(--space-xs);
+  background: var(--admin-card-border);
+}
+
+/* One white card per hospital */
+.hospital-list {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--hospital-card-padding);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-card-radius);
+  background: var(--admin-card-bg);
+}
+
+.hospital-card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hospital-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--hospital-name-size);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Tier badge: 1 red, 2 amber, 3 grey */
+.hospital-tier {
+  padding: 0 var(--space-sm);
+  border-radius: var(--admin-button-radius);
+  font-size: var(--hospital-tier-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.hospital-tier--1 {
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.hospital-tier--2 {
+  background: var(--admin-pending-bg);
+  color: var(--signup-amber);
+}
+
+.hospital-tier--3 {
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+}
+
+/* Unit chips under the name; a switched-off unit is struck through */
+.hospital-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-unit {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--admin-avatar-bg);
+  color: var(--color-heading);
+  font-size: var(--hospital-unit-size);
+}
+
+.hospital-unit--off {
+  color: var(--admin-avatar-text);
+  text-decoration: line-through;
+}
+
+.admin-status--inactive {
+  background: var(--admin-avatar-bg);
+  color: var(--admin-avatar-text);
+}
+
+/* Empty / no results / load error box */
+.hospital-state {
+  padding: var(--space-xl) var(--space-md);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-card-radius);
+  background: var(--admin-card-bg);
+  text-align: center;
+}
+
+.hospital-state .admin-button {
+  margin-top: var(--space-md);
+}
+
+.hospital-state-icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--admin-empty-icon);
+  height: var(--admin-empty-icon);
+  border-radius: 50%;
+  background: var(--signup-error-bg);
+  color: var(--signup-error);
+}
+
+.hospital-state-icon svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+/* Loading: grey bars where the rows will be */
+.hospital-skeleton {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.hospital-skeleton-line {
+  width: 40%;
+  height: var(--hospital-skeleton-height);
+  border-radius: var(--radius-pill);
+  background: var(--hospital-skeleton-bg);
+}
+
+.hospital-skeleton-line--short {
+  width: 25%;
+}
+
+/* ---------- Add / Edit hospital (admin/hospitals/HospitalFormDialog.jsx) ---------- */
+
+/* Title on the left; search and buttons pushed to the right (all admin pages). */
+.admin-header > div:first-child {
+  margin-right: auto;
+}
+
+/* Red "+ Add hospital" button in the page header */
+.hospital-add-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: var(--admin-search-height);
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--admin-button-radius);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font-family: inherit;
+  font-size: var(--admin-button-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.hospital-add-button:hover {
+  background: var(--color-brand-hover);
+}
+
+.hospital-add-button svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+.hospital-state .hospital-add-button {
+  margin-top: var(--space-md);
+}
+
+.hospital-form-title {
+  margin: 0 0 var(--space-md);
+}
+
+/* Two fields side by side (Name + ED tier, Latitude + Longitude); one column on phones */
+.hospital-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.hospital-field {
+  min-width: 0;
+}
+
+.hospital-form-label {
+  display: block;
+  margin: 0 0 var(--space-xs);
+  color: var(--color-heading);
+  font-size: var(--hospital-label-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.hospital-input {
+  width: 100%;
+  height: var(--hospital-input-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-card-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--admin-row-meta-size);
+}
+
+.hospital-input:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}
+
+.hospital-input[aria-invalid='true'] {
+  border-color: var(--signup-error);
+}
+
+.hospital-field-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0 0;
+  color: var(--signup-error);
+  font-size: var(--hospital-error-size);
+}
+
+.hospital-field-error svg {
+  flex-shrink: 0;
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+/* The lat/lng message sits under both boxes */
+.hospital-form-row + .hospital-field-error {
+  margin: calc(-1 * var(--space-sm)) 0 var(--space-md);
+}
+
+/* Map box; red border when the location is missing or outside Peshawar */
+.hospital-map {
+  position: relative;
+}
+
+/* One grey line under the map saying how to set the location */
+.hospital-map-help {
+  margin: var(--space-xs) 0 var(--space-md);
+  color: var(--color-text-soft);
+  font-size: var(--hospital-error-size);
+}
+
+.hospital-map--error .map-view {
+  border-color: var(--signup-error);
+}
+
+/* "Click the map to drop a pin", centred on the map until there is a pin. Clicks go through it. */
+.hospital-map-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 500; /* above Leaflet's map layers */
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--map-hint-bg);
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+  font-weight: var(--font-weight-semibold);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Specialist units: one row per unit with an on/off switch */
+.hospital-switches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--admin-card-border);
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+  cursor: pointer;
+}
+
+/* The switch: a checkbox redrawn as a pill with a sliding white knob */
+.hospital-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: var(--switch-off);
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.hospital-switch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc((var(--switch-height) - var(--switch-knob)) / 2);
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  border-radius: 50%;
+  background: var(--admin-card-bg);
+  box-shadow: var(--switch-knob-shadow);
+  transform: translateY(-50%);
+  transition: left 0.15s ease;
+}
+
+.hospital-switch:checked {
+  background: var(--color-brand);
+}
+
+.hospital-switch:checked::after {
+  left: calc(var(--switch-width) - var(--switch-knob) - (var(--switch-height) - var(--switch-knob)) / 2);
+}
+
+.hospital-switch:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hospital-switch,
+  .hospital-switch::after {
+    transition: none;
+  }
+}
+
+/* "+ Add unit type" red link and its small form */
+.hospital-add-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand);
+  font-family: inherit;
+  font-size: var(--admin-row-meta-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.hospital-add-unit svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+.hospital-new-unit {
+  margin-top: var(--space-sm);
+}
+
+.hospital-new-unit-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.hospital-new-unit-row .admin-button {
+  height: var(--hospital-input-height);
+}
+
+/* ---------- Sidebar open / close (admin/dashboard/AdminLayout.jsx) ---------- */
+
+/* ☰ button above every admin page */
+.admin-menu-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--admin-search-height);
+  height: var(--admin-search-height);
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--admin-card-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-card-bg);
+  color: var(--color-heading);
+  cursor: pointer;
+}
+
+.admin-menu-button:hover {
+  border-color: var(--color-heading);
+}
+
+.admin-menu-button:focus-visible,
+.admin-sidebar-close:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.admin-menu-button svg {
+  width: var(--signup-icon-size);
+  height: var(--signup-icon-size);
+}
+
+/* ✕ inside the sidebar: phones only (shown in the block below) */
+.admin-sidebar-close {
+  display: none;
+}
+
+/* Collapse / expand button inside the sidebar, next to the logo (desktop only) */
+.admin-sidebar-toggle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--admin-toggle-size);
+  height: var(--admin-toggle-size);
+  margin-left: auto;
+  border: 0;
+  border-radius: var(--admin-button-radius);
+  background: none;
+  color: var(--admin-sidebar-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar-toggle:hover {
+  background: var(--admin-sidebar-active);
+  color: var(--admin-sidebar-text);
+}
+
+.admin-sidebar-toggle:focus-visible {
+  outline: var(--focus-ring) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.admin-sidebar-toggle svg {
+  width: var(--admin-nav-icon);
+  height: var(--admin-nav-icon);
+}
+
+/* The ☰ above the page is for phones only (shown in the phone block below). */
+.admin-menu-button {
+  display: none;
+}
+
+/* The sidebar's width slides between full and rail. */
+.admin-sidebar {
+  transition: width 0.2s ease, padding 0.2s ease;
+}
+
+.admin-nav-item {
+  position: relative; /* so the rail's badge can sit on the icon's corner */
+}
+
+/* ----- Desktop rail: the closed sidebar shrinks to icons only ----- */
+
+.is-sidebar-closed .admin-sidebar {
+  width: var(--admin-sidebar-rail);
+  padding-right: var(--space-md);
+  padding-left: var(--space-md);
+}
+
+/* Logo and "ADMIN" hide; the expand button sits centred where they were. */
+.is-sidebar-closed .admin-brand .logo,
+.is-sidebar-closed .admin-brand-label {
+  display: none;
+}
+
+.is-sidebar-closed .admin-sidebar-toggle {
+  margin: 0 auto;
+}
+
+.is-sidebar-closed .admin-nav-item {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Section names are hidden on screen but still read out by screen readers. */
+.is-sidebar-closed .admin-nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The pending badge becomes a small red count on the icon's top-right corner. */
+.is-sidebar-closed .admin-nav-badge {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  min-width: var(--admin-badge-small);
+  height: var(--admin-badge-small);
+  margin: 0;
+  padding: 0 var(--space-xs);
+  font-size: var(--admin-badge-small-size);
+}
+
+/* Avatar above the logout button, no name. */
+.is-sidebar-closed .admin-user {
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+.is-sidebar-closed .admin-user-text {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar,
+  .admin-sidebar-toggle {
+    transition: none;
+  }
+}
+
+/*
+  ---------- Admin on phones and small tablets (narrower than 900px) ----------
+  The admin styles above were written for desktop first, so this block changes them for small
+  screens (max-width) instead of the usual mobile-first min-width. 899px = just under the
+  900px used everywhere else. The sidebar slides in over the page from the left.
+*/
+@media (max-width: 899px) {
+  .admin-menu-button {
+    display: inline-grid;
+  }
+
+  .admin-sidebar-toggle {
+    display: none;
+  }
+
+  /* The phone sidebar is always full (never the rail); it slides in and out instead. */
+  .is-sidebar-closed .admin-sidebar {
+    padding: var(--admin-sidebar-padding);
+  }
+
+  .is-sidebar-closed .admin-brand .logo,
+  .is-sidebar-closed .admin-brand-label {
+    display: block;
+  }
+
+  .is-sidebar-closed .admin-nav-item {
+    justify-content: flex-start;
+    padding: 0 var(--space-md);
+  }
+
+  .is-sidebar-closed .admin-nav-label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .is-sidebar-closed .admin-user {
+    flex-direction: row;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: min(var(--admin-sidebar-width), 85vw);
+    height: auto;
+    overflow-y: auto;
+    transition: transform 0.2s ease, visibility 0.2s; /* slide, not the desktop width change */
+  }
+
+  /* Closed: pushed off the left edge (still drawn, so it can slide back in). */
+  .is-sidebar-closed .admin-sidebar {
+    width: min(var(--admin-sidebar-width), 85vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  .admin-sidebar-close {
+    display: grid;
+    place-items: center;
+    width: var(--admin-nav-height);
+    height: var(--admin-nav-height);
+    margin-left: auto;
+    border: 0;
+    border-radius: var(--admin-nav-radius);
+    background: none;
+    color: var(--admin-sidebar-muted);
+    cursor: pointer;
+  }
+
+  .admin-sidebar-close svg {
+    width: var(--admin-nav-icon);
+    height: var(--admin-nav-icon);
+  }
+
+  /* Dimmed page behind the open sidebar */
+  .admin-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: var(--admin-dialog-backdrop);
+  }
+
+  .admin-main {
+    padding: var(--admin-main-padding-phone);
+  }
+
+  .admin-title {
+    font-size: var(--admin-title-size-phone);
+  }
+
+  /* Header: title, then a full-width search box, then a full-width button. */
+  .admin-search,
+  .hospital-add-button {
+    width: 100%;
+  }
+
+  .hospital-add-button {
+    justify-content: center;
+  }
+
+  /* Hospital card: name and units on top, the buttons on their own row underneath. */
+  .hospital-card-text {
+    flex-basis: 100%;
+  }
+
+  .hospital-filters-divider {
+    display: none;
+  }
+
+  /* The menu opens under the whole filter row, full width, so it never hangs off the screen. */
+  .unit-filter {
+    position: static;
+  }
+
+  .hospital-filters {
+    position: relative;
+  }
+
+  .unit-filter-menu {
+    right: 0;
+    min-width: 0;
+  }
+
+  /* Pop-ups: less padding so the form has room. */
+  .admin-dialog {
+    padding: var(--space-md);
+  }
+
+  /* New unit type: the input on its own row, Add / Cancel under it. */
+  .hospital-new-unit-row {
+    flex-wrap: wrap;
+  }
+
+  .hospital-new-unit-row .hospital-input {
+    flex-basis: 100%;
+  }
+
+  .admin-toast {
+    max-width: calc(100vw - 2 * var(--space-md));
+  }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .admin-sidebar {
+    transition: none;
+  }
+}
+
+/* ---------- Hospital details + Manage unit types (Hospitals — all states.png, 07 + 08) ---------- */
+
+/* White "Manage unit types" button next to the red "Add hospital" */
+.hospital-header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: var(--admin-search-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--signup-field-border);
+  border-radius: var(--admin-button-radius);
+  background: var(--admin-card-bg);
+  color: var(--color-heading);
+  font-family: inherit;
+  font-size: var(--admin-button-size);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.hospital-header-button:hover {
+  border-color: var(--color-heading);
+}
+
+.hospital-header-button svg {
+  width: var(--signup-check-size);
+  height: var(--signup-check-size);
+}
+
+/* The hospital name opens its details: underline on hover so it looks clickable */
+.hospital-name .admin-name-button:hover {
+  text-decoration: underline;
+}
+
+.hospital-details-map {
+  margin-top: var(--space-md);
+}
+
+/* Units in the details: name on the left, On (green) / Off (grey) on the right */
+.hospital-unit-states {
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hospital-unit-states li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--admin-card-border);
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+}
+
+.hospital-unit-on {
+  color: var(--signup-green);
+  font-weight: var(--font-weight-bold);
+}
+
+.hospital-unit-state-off {
+  color: var(--admin-avatar-text);
+}
+
+/* Red-outlined Deactivate in the details pop-up */
+.hospital-details-deactivate {
+  border-color: var(--admin-danger-border);
+  color: var(--signup-error);
+}
+
+.hospital-details-deactivate:hover {
+  border-color: var(--signup-error);
+}
+
+/* Manage unit types: one row per unit (name, "3 hospitals", Rename) */
+.unit-types {
+  margin: var(--space-md) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unit-type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--admin-card-border);
+}
+
+.unit-type-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-heading);
+  font-size: var(--admin-row-meta-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.unit-type-count {
+  color: var(--color-text-soft);
+  font-size: var(--hospital-unit-size);
+}
+
+.unit-type--editing {
+  display: block;
+}
+
+/* Red "Add" button */
+.unit-name-add {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.unit-name-add:hover {
+  border-color: var(--color-brand-hover);
+  background: var(--color-brand-hover);
+}
+
+.unit-name-form .hospital-input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .hospital-header-button {
+    width: 100%;
+  }
 }

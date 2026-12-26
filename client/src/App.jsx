@@ -17,6 +17,7 @@ import OverviewPage from './admin/dashboard/OverviewPage.jsx';
 import DriverApprovalsPage from './admin/drivers/DriverApprovalsPage.jsx';
 import DriversPage from './admin/drivers/DriversPage.jsx';
 import CallersPage from './admin/callers/CallersPage.jsx';
+import HospitalsPage from './admin/hospitals/HospitalsPage.jsx';
 import CallerBannedPage from './caller/banned/CallerBannedPage.jsx';
 import DriverBannedPage from './driver/banned/DriverBannedPage.jsx';
 
@@ -72,6 +73,7 @@ export default function App() {
         <Route path="driver-approvals" element={<DriverApprovalsPage />} />
         <Route path="drivers" element={<DriversPage />} />
         <Route path="callers" element={<CallersPage />} />
+        <Route path="hospitals" element={<HospitalsPage />} />
       </Route>
 
       {/* Unknown address → start page */}

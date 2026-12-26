@@ -1,7 +1,11 @@
 import { Search } from 'lucide-react';
 
-// Title + subtitle on the left, "Search name or phone" box on the right. Used by every admin page.
-export default function AdminHeader({ title, subtitle, search, onSearch }) {
+// Title + subtitle on the left, search box on the right. Used by every admin page.
+// searchLabel: the box's hint text (the Hospitals page searches names only).
+// actions: optional buttons after the search box (e.g. "Add hospital").
+export default function AdminHeader({
+  title, subtitle, search, onSearch, searchLabel = 'Search name or phone', actions,
+}) {
   return (
     <header className="admin-header">
       <div>
@@ -12,12 +16,13 @@ export default function AdminHeader({ title, subtitle, search, onSearch }) {
         <Search aria-hidden="true" />
         <input
           type="search"
-          placeholder="Search name or phone"
-          aria-label="Search name or phone"
+          placeholder={searchLabel}
+          aria-label={searchLabel}
           value={search}
           onChange={(e) => onSearch(e.target.value)}
         />
       </label>
+      {actions}
     </header>
   );
 }
